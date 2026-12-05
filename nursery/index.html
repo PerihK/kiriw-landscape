@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6ed9e">
+  <meta name="description" content="Партия — концепт сайта питомника от Кирилла Периха. Проверьте растения на дату, подберите замену и соберите запрос на отгрузку.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Партия — каталог питомника">
+  <meta property="og:description" content="Ведомость на дату, замены при дефиците и готовый запрос на отгрузку.">
+  <meta property="og:image" content="https://perihk.github.io/kiriw-landscape/assets/nursery-share.jpg">
+  <meta property="og:url" content="https://perihk.github.io/kiriw-landscape/nursery/">
+  <link rel="canonical" href="https://perihk.github.io/kiriw-landscape/nursery/">
+  <link rel="icon" href="../assets/icon-nursery.png" type="image/png">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="nursery.css">
+  <script type="module" src="nursery.js"></script>
+  <title>Партия — каталог питомника</title>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="nursery-head">
+    <div class="wrap nursery-bar">
+      <a class="nursery-mark" href="#" aria-label="Партия, к началу">Партия<span>.</span></a>
+      <span class="nursery-context">Концепт сайта питомника</span>
+      <nav aria-label="Разделы сайта"><a href="#catalog">Наличие</a><a href="#flow">Комплектация</a></nav>
+      <a class="head-link" href="#contact">Связаться</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="nursery-hero" aria-labelledby="title">
+      <div class="wrap nursery-hero-grid">
+        <div class="nursery-hero-copy">
+          <h1 id="title">Растения<br> к&nbsp;отгрузке.</h1>
+          <p>Проверьте наличие на дату. Для недостающих растений подберите другой контейнер и соберите один запрос.</p>
+          <a class="button filled" href="#catalog">Проверить наличие</a>
+        </div>
+        <figure class="plant-cover">
+          <img src="../assets/nursery-cover.webp" alt="Контейнерные растения на столе в светлой теплице" width="1200" height="800" fetchpriority="high">
+          <figcaption>Концепт каталога · Кирилл Перих</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="catalog-section section-pad" id="catalog" aria-labelledby="catalog-title">
+      <div class="wrap catalog-layout">
+        <div class="catalog-intro" data-reveal>
+          <h2 id="catalog-title">Что будет на складе?</h2>
+          <p>В примере уже выбраны 36 растений. Переключите дату или измените количество по любой строке.</p>
+          <p class="catalog-caption">Ведомость и остатки демонстрационные.</p>
+        </div>
+        <div class="catalog">
+          <div class="catalog-top">
+            <h3>Посадочная ведомость</h3>
+            <fieldset class="delivery">
+              <legend>Дата отгрузки</legend>
+              <div class="date-options">
+                <label class="date-option"><input type="radio" name="delivery" value="0" checked><span>10 декабря</span></label>
+                <label class="date-option"><input type="radio" name="delivery" value="1"><span>17 декабря</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="stock-list" id="stock-list"></div>
+
+          <div class="alternative" id="alternative" hidden>
+            <div>
+              <strong>Тот же сорт в другом контейнере</strong>
+              <p id="alternative-detail"></p>
+            </div>
+            <button type="button" class="button ghost" id="alternative-button"></button>
+          </div>
+          <div class="availability">
+            <p id="request-total" aria-live="polite">В наличии 32 из 36 шт. Уточнить 4 шт.</p>
+            <div class="availability-track" aria-hidden="true"><span id="available-bar"></span></div>
+          </div>
+
+          <div class="inline-actions">
+            <button class="button filled" type="button" id="draft-button" aria-expanded="false" aria-controls="draft">Собрать запрос</button>
+            <button class="text-button" type="button" id="sample-button" hidden>Вернуть пример</button>
+          </div>
+          <div class="draft" id="draft" hidden>
+            <label for="draft-text">Черновик запроса</label>
+            <textarea id="draft-text" rows="8"></textarea>
+            <div class="inline-actions">
+              <button class="button filled" id="copy-draft" type="button">Скопировать запрос</button>
+              <button class="text-button" id="close-draft" type="button">Свернуть</button>
+            </div>
+            <p class="action-status" id="draft-feedback" role="status"></p>
+          </div>
+          <noscript><p>Для интерактивной ведомости включите JavaScript.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow section-pad" id="flow" aria-labelledby="flow-title">
+      <div class="wrap flow-layout">
+        <figure class="flow-picture" data-reveal>
+          <img src="../assets/roots-study.webp" alt="Корневой ком молодого растения, подготовленного к отгрузке" width="1040" height="780" loading="lazy" decoding="async">
+        </figure>
+        <div class="flow-copy">
+          <h2 id="flow-title" data-reveal>Что получает менеджер.</h2>
+          <dl class="flow-steps">
+            <div data-reveal><dt>Когда нужна отгрузка</dt><dd>Дата остаётся в запросе рядом со списком растений.</dd></div>
+            <div data-reveal><dt>Что собрать на складе</dt><dd>Сорт, размер, контейнер и количество остаются в одной строке.</dd></div>
+            <div data-reveal><dt>Что согласовать до отгрузки</dt><dd>Ведомость отдельно указывает резервный формат и нехватку к уточнению.</dd></div>
+          </dl>
+          <a class="text-link" href="#catalog">Проверить на примере</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="nursery-foot" id="contact">
+      <div class="wrap nursery-foot-inner">
+        <div><h2>Покажите, как у вас ведут остатки.</h2><p>Кирилл Перих · дизайн и разработка. «Партия» — авторское демо для «Зелёной стрелы Экспо».</p></div>
+        <a class="button filled" href="https://t.me/KiriwPerih">Написать Кириллу</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

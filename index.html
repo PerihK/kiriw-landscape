@@ -3,181 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#efede5">
-  <meta name="description" content="Кирилл Перих. Сайты и веб-сервисы для ландшафтных студий и питомников. Два интерактивных концепта к выставке «Зелёная стрела Экспо».">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Сад в разрезе. KIRIW">
-  <meta property="og:description" content="Один сад в разные сезоны и каталог питомника с наличием к отгрузке. Два авторских веб-концепта Кирилла Периха.">
-  <meta property="og:image" content="https://perihk.github.io/kiriw-landscape/assets/cover-share.jpg">
-  <meta property="og:url" content="https://perihk.github.io/kiriw-landscape/">
-  <link rel="canonical" href="https://perihk.github.io/kiriw-landscape/">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#191a1d">
   <link rel="icon" href="assets/icon-v2.png" type="image/png">
-  <link rel="preload" href="assets/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="main.js?v=2" defer></script>
-  <title>Сад в разрезе. KIRIW</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="organizer.css">
+  <script>
+    const moved = { "#studio": "studio/", "#nursery": "nursery/" };
+    function followOldLink() {
+      if (moved[location.hash]) location.replace(moved[location.hash]);
+    }
+    followOldLink();
+    window.addEventListener("hashchange", followOldLink);
+  </script>
+  <script type="module" src="organizer.js"></script>
+  <title>Показ на выставке — KIRIW</title>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
-  <header class="masthead wrap">
-    <a class="brand" href="#" aria-label="KIRIW, в начало">KIRIW<span>.</span></a>
-    <span class="byline">Кирилл Перих</span>
-    <nav class="main-nav" aria-label="Разделы сайта">
-      <a href="#studio">Сад</a>
-      <a href="#nursery">Питомник</a>
-      <a href="#work">Мои работы</a>
-    </nav>
-    <a class="nav-contact" href="#contact">Связаться</a>
-  </header>
+  <main class="wrap desk">
+    <header class="desk-head">
+      <a class="brand" href="https://kiriw.ru/">KIRIW.</a>
+      <span>«Зелёная стрела Экспо»</span>
+    </header>
+    <h1>Показ на выставке</h1>
+    <p class="desk-intro">Открой сайт для собеседника или возьми его ссылку и QR.</p>
 
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-layout">
-        <h1 id="hero-title">Сад<br> в разрезе<span>.</span></h1>
-        <p class="hero-intro">Сайты и сервисы для ландшафтных студий и питомников.</p>
-        <div class="hero-actions">
-          <a class="button button-blue" href="#studio">Смотреть сад</a>
-          <a class="button button-border" href="#nursery">Попробовать каталог</a>
+    <article class="demo" data-demo="studio" data-name="Кромка">
+      <a class="demo-picture" href="studio/" tabindex="-1" aria-hidden="true"><img src="assets/studio-cover-mobile.webp" alt="" width="780" height="600"></a>
+      <div class="demo-body">
+        <h2>Ландшафтные студии</h2>
+        <p>«Кромка» · проект сада, смена сезонов и бриф.</p>
+        <div class="desk-actions">
+          <a class="button filled" href="studio/">Открыть Кромку</a>
+          <button class="button ghost" type="button" data-copy aria-label="Копировать ссылку на Кромку">Копировать</button>
+          <button class="button ghost" type="button" data-qr aria-label="Показать QR Кромки">QR</button>
         </div>
-        <picture class="hero-visual">
-          <source media="(max-width: 760px)" srcset="assets/garden-cutaway-mobile.webp">
-          <img src="assets/garden-cutaway.webp" alt="Разрез сада. Над землёй берёза, павильон и каменные ступени. Под землёй видны корни и слои грунта." width="1536" height="1024" fetchpriority="high">
-        </picture>
+        <p class="action-status" role="status"></p>
       </div>
-      <div class="hero-meta">
-        <span>«Зелёная стрела Экспо» · Екатеринбург</span>
-        <span>Авторские веб-концепты Кирилла Периха</span>
-      </div>
-    </section>
+    </article>
 
-    <section class="studio section-space" id="studio" aria-labelledby="studio-title">
-      <div class="wrap">
-        <div class="section-top">
-          <h2 id="studio-title">Один ракурс.<br> Разный сезон.</h2>
-          <p>Передвиньте линию и посмотрите, как меняется один и тот же сад. Так можно показать заказчику, что будет с посадками после лета.</p>
+    <article class="demo" data-demo="nursery" data-name="Партия">
+      <a class="demo-picture" href="nursery/" tabindex="-1" aria-hidden="true"><img src="assets/nursery-cover.webp" alt="" width="1200" height="800"></a>
+      <div class="demo-body">
+        <h2>Питомники</h2>
+        <p>«Партия» · наличие на дату, замены и запрос на поставку.</p>
+        <div class="desk-actions">
+          <a class="button filled" href="nursery/">Открыть Партию</a>
+          <button class="button ghost" type="button" data-copy aria-label="Копировать ссылку на Партию">Копировать</button>
+          <button class="button ghost" type="button" data-qr aria-label="Показать QR Партии">QR</button>
         </div>
-        <figure class="garden">
-          <figcaption class="garden-top">
-            <div class="garden-caption">
-              <strong>Сад у кромки леса</strong>
-              <span>Концепт сайта студии</span>
-            </div>
-            <div class="season-switch" role="group" aria-label="С чем сравнить летний сад">
-              <button id="season-autumn" type="button" aria-pressed="false" data-season="autumn">Осень</button>
-              <button id="season-winter" type="button" aria-pressed="true" data-season="winter">Зима</button>
-            </div>
-          </figcaption>
-          <div class="garden-frame" id="garden-scene" data-season="winter">
-            <img class="garden-img" src="assets/garden-summer.webp" alt="Летний сад с каменной дорожкой, берёзами и деревянным павильоном" width="1440" height="1080" decoding="async" loading="lazy">
-            <img class="garden-img garden-overlay winter" src="assets/garden-winter.webp" alt="Тот же сад зимой, с первым снегом и открытыми стволами берёз" width="1440" height="1080" decoding="async" loading="lazy">
-            <img class="garden-img garden-overlay autumn" data-src="assets/garden-autumn.webp" alt="Тот же сад осенью, с золотой листвой и бронзовыми злаками" width="1440" height="1080" decoding="async">
-            <span class="season-label season-label-left" aria-hidden="true">Лето</span>
-            <span class="season-label season-label-right" aria-hidden="true">Зима</span>
-            <div class="garden-divider" aria-hidden="true"><span></span></div>
-            <input id="garden-range" type="range" min="0" max="100" value="50" aria-label="Положение границы между летом и зимой">
-          </div>
-          <p class="season-note" id="season-note" aria-live="polite">Зимой видно, как берёзы, злаки и тёмный павильон держат композицию сада.</p>
-        </figure>
+        <p class="action-status" role="status"></p>
       </div>
-    </section>
-
-    <section class="nursery section-space" id="nursery" aria-labelledby="nursery-title">
-      <div class="wrap nursery-layout">
-        <div class="nursery-intro">
-          <h2 id="nursery-title">Что есть<br> к отгрузке?</h2>
-          <p>Поменяйте дату. Каталог сразу покажет, чего хватит на посадку и что нужно уточнить у питомника.</p>
-          <figure class="roots-study">
-            <img src="assets/roots-study.webp" alt="Куст гортензии с открытым корневым комом на ткани" width="1040" height="780" loading="lazy" decoding="async">
-          </figure>
-        </div>
-
-        <div class="catalog" id="catalog">
-          <div class="catalog-top">
-            <h3>Посадочная ведомость</h3>
-            <p>Концепт каталога · демо-остатки</p>
-          </div>
-          <fieldset class="delivery">
-            <legend>Дата отгрузки</legend>
-            <div class="date-options">
-              <label class="date-option"><input type="radio" name="delivery" value="0" checked><span>10 декабря</span></label>
-              <label class="date-option"><input type="radio" name="delivery" value="1"><span>17 декабря</span></label>
-            </div>
-          </fieldset>
-          <div class="stock-list" id="stock-list"></div>
-
-          <div class="availability">
-            <p id="request-total" aria-live="polite">В наличии 32 из 36 шт. Уточнить 4 шт.</p>
-            <div class="availability-track" aria-hidden="true"><span id="available-bar"></span></div>
-          </div>
-
-          <div class="catalog-actions">
-            <button class="button button-blue" type="button" id="draft-button" aria-expanded="false" aria-controls="draft">Собрать запрос</button>
-            <button class="text-button" id="sample-button" type="button" hidden>Вернуть пример</button>
-          </div>
-          <div class="draft" id="draft" hidden>
-            <label for="draft-text">Черновик запроса</label>
-            <textarea id="draft-text" rows="7"></textarea>
-            <div class="draft-actions">
-              <button class="button button-border" id="copy-draft" type="button">Скопировать запрос</button>
-              <p class="copy-feedback" id="draft-feedback" role="status"></p>
-            </div>
-          </div>
-          <noscript><p>Для интерактивной ведомости включите JavaScript.</p></noscript>
-        </div>
-      </div>
-    </section>
-
-    <section class="work section-space" id="work" aria-labelledby="work-title">
-      <div class="wrap work-layout">
-        <h2 id="work-title">Клиентские<br> проекты.</h2>
-        <div class="project-list">
-          <article>
-            <h3>LSBus</h3>
-            <p>Каталог автобусов с подбором по вместимости. Дата, время и маршрут сразу попадают в заявку.</p>
-            <a href="https://lsbus.spb.ru/" target="_blank" rel="noopener">Открыть LSBus</a>
-          </article>
-          <article>
-            <h3>VIP-АвтоАренда<br> и Мерс-СПб</h3>
-            <p>Два сайта для одного заказчика. Машины, цены и тексты он обновляет в админке.</p>
-            <div class="project-links"><a href="https://vip-autoarenda.ru/" target="_blank" rel="noopener">VIP-АвтоАренда</a><a href="https://merc-spb.ru/" target="_blank" rel="noopener">Мерс-СПб</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-layout">
-        <div class="contact-copy">
-          <h2 id="contact-title">Что у вас<br> делается вручную?</h2>
-          <p>Покажите, как сейчас устроены заявки, каталог или работа с остатками. Обсудим, что можно упростить.</p>
-          <div class="contact-actions">
-            <a class="button button-paper" href="https://t.me/KiriwPerih">Написать в Telegram</a>
-            <button type="button" class="button button-light-outline" id="share-button">QR сайта</button>
-          </div>
-        </div>
-        <figure class="portrait">
-          <img src="assets/kirill.webp" alt="Кирилл Перих" width="1122" height="1402" loading="lazy" decoding="async">
-          <figcaption>Кирилл Перих · веб-разработчик</figcaption>
-        </figure>
-      </div>
-      <footer class="wrap footer">
-        <a class="brand" href="#" aria-label="KIRIW, в начало">KIRIW<span>.</span></a>
-        <a href="https://kiriw.ru/">Основное портфолио</a>
-      </footer>
-    </section>
+    </article>
+    <footer class="desk-foot"><a href="https://kiriw.ru/">Основное портфолио Кирилла</a></footer>
   </main>
 
-  <dialog class="modal" id="share-dialog" aria-labelledby="share-title">
-    <div class="modal-inner">
-      <button class="close-button" type="button" data-close aria-label="Закрыть"></button>
-      <h2 id="share-title">Открыть на телефоне</h2>
-      <p>Наведите камеру телефона на QR-код.</p>
-      <img src="assets/qr.png" width="232" height="232" alt="QR-код сайта «Сад в разрезе»" loading="lazy">
-      <div class="draft-actions">
-        <button class="button button-blue" id="copy-link" type="button">Скопировать ссылку</button>
-        <p class="copy-feedback" id="share-feedback" role="status"></p>
-      </div>
+  <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="qr-inner">
+      <button type="button" class="button ghost" data-close>Закрыть</button>
+      <h2 id="qr-title"></h2>
+      <img src="assets/qr-studio.png" width="220" height="220" alt="" id="qr-image" loading="lazy">
+      <a id="qr-link" href="#">Открыть сайт</a>
     </div>
   </dialog>
 </body>
