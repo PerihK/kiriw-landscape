@@ -1,0 +1,41 @@
+:root {
+  --paper: #191a1d;
+  --ink: #fbfaf6;
+  --muted: #cccbd1;
+  --line: #616167;
+  --filled-bg: #f0eeff;
+  --filled-ink: #1b1930;
+  --filled-hover: #dcd7ff;
+}
+.desk { max-width: 980px; padding-bottom: 48px; }
+.desk-head { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+.brand { color: var(--ink); font-size: 1.85rem; font-weight: 850; text-decoration: none; letter-spacing: -.035em; }
+.desk h1 { margin-top: clamp(28px, 6vw, 64px); font-size: clamp(2.4rem, 6vw, 5.2rem); letter-spacing: -.04em; font-weight: 750; line-height: 1; }
+.desk-intro { margin: 1rem 0 2rem; color: var(--muted); }
+.demo { display: grid; align-items: center; grid-template-columns: minmax(160px, .34fr) minmax(0, 1fr); gap: clamp(14px, 4vw, 40px); padding-block: 14px; border-block: 1px solid var(--line); }
+.demo + .demo { border-top: 0; }
+.demo h2 { font-size: clamp(1.3rem, 3.2vw, 2rem); line-height: 1.13; }
+.demo p { margin-top: .35rem; color: var(--muted); }
+.demo-picture { overflow: hidden; aspect-ratio: 1.64; background: #28282d; }
+.demo-picture img { width: 100%; height: 100%; object-fit: cover; }
+.desk-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.desk-foot { margin-top: 2rem; color: var(--muted); }
+.qr-dialog { width: min(360px, 100% - 32px); padding: 0; border: 1px solid #1b1930; background: #f9f8ff; color: #1b1930; }
+.qr-dialog::backdrop { background: #12111bc9; }
+.qr-inner { padding: clamp(17px, 5vw, 26px); text-align: center; }
+.qr-inner button { display: flex; margin: 0 0 .7rem auto; }
+.qr-inner img { margin: .9rem auto; max-width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .desk-head { min-height: 60px; }
+  .demo { grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: .78rem; }
+  .demo-picture { aspect-ratio: 1; }
+  .demo h2 { font-size: 1.12rem; }
+  .demo p { font-size: .88rem; line-height: 1.43; }
+  .desk-actions { gap: .35rem; }
+  .desk-actions .button { font-size: .82rem; padding-inline: .48rem; min-height: 44px; }
+  .desk-actions [data-qr] { min-width: 44px; }
+}
+@media (max-width: 370px) {
+  .demo { grid-template-columns: 1fr; }
+  .demo-picture { display: none; }
+}

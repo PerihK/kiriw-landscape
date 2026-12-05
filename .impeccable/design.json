@@ -1,225 +1,76 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T15:13:50Z",
-  "title": "Design System · KIRIW",
+  "generatedAt": "2026-12-05T15:34:06+00:00",
+  "title": "KIRIW · показ на выставке",
   "extensions": {
-    "colorMeta": {
-      "blue": {
-        "role": "primary",
-        "displayName": "Ультрамарин"
-      },
-      "blue-hover": {
-        "role": "primary",
-        "displayName": "Глубокий ультрамарин"
-      },
-      "blue-soft": {
-        "role": "primary",
-        "displayName": "Светлый ультрамарин"
-      },
-      "blue-outline": {
-        "role": "primary",
-        "displayName": "Светлая синяя рамка"
-      },
-      "blue-ink-soft": {
-        "role": "primary",
-        "displayName": "Холодные светлые подписи"
-      },
-      "outline-hover": {
-        "role": "primary",
-        "displayName": "Светло-синяя подложка"
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Тёплая бумага"
-      },
-      "white": {
-        "role": "neutral",
-        "displayName": "Светлая бумага"
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Чернила"
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Приглушённые чернила"
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Линия"
-      },
-      "disabled-paper": {
-        "role": "neutral",
-        "displayName": "Приглушённая бумага"
-      },
-      "disabled-ink": {
-        "role": "neutral",
-        "displayName": "Недоступное действие"
-      },
-      "shortage": {
-        "role": "secondary",
-        "displayName": "Терракотовая отметка дефицита"
-      },
-      "shortage-track": {
-        "role": "secondary",
-        "displayName": "Светлая терракотовая шкала"
-      }
-    },
-    "typographyMeta": {
-      "display": {
-        "displayName": "Обложка",
-        "purpose": "Главный заголовок портфолио."
-      },
-      "headline": {
-        "displayName": "Заголовок раздела",
-        "purpose": "Сад, питомник, проекты и контакты."
-      },
-      "title": {
-        "displayName": "Подзаголовок",
-        "purpose": "Название посадочной ведомости."
-      },
-      "body": {
-        "displayName": "Основной текст",
-        "purpose": "Описания и инструкции."
-      },
-      "label": {
-        "displayName": "Подпись",
-        "purpose": "Экспликации, остатки и сведения о выставке."
-      },
-      "action": {
-        "displayName": "Действие",
-        "purpose": "Текст на основных кнопках."
-      }
-    },
     "motion": [
       {
-        "name": "specimen-reveal",
-        "value": ".95s cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Открытие фотографии через обрезку."
+        "name": "section-arrival",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Появление секций по мере прокрутки."
       },
       {
-        "name": "button-colors",
-        "value": ".18s",
-        "purpose": "Смена заливки, рамки и текста кнопки."
-      },
-      {
-        "name": "availability-width",
-        "value": ".28s cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Обновление заполнения шкалы наличия."
+        "name": "studio-parallax",
+        "value": "0.16 × scroll, max 95px",
+        "purpose": "Смещение кадра сада на прокрутке."
       }
     ],
     "breakpoints": [
       {
-        "name": "cover-compact",
-        "value": "1040px"
+        "name": "panel-mobile",
+        "value": "640px"
       },
       {
-        "name": "catalog-stacked",
-        "value": "800px"
+        "name": "nursery-mobile",
+        "value": "680px"
       },
       {
-        "name": "mobile",
+        "name": "studio-hero-mobile",
+        "value": "700px"
+      },
+      {
+        "name": "studio-content-stack",
         "value": "760px"
       },
       {
-        "name": "mobile-narrow",
-        "value": "370px"
+        "name": "nursery-catalog-stack",
+        "value": "810px"
       }
     ]
   },
   "components": [
     {
-      "name": "Основная кнопка",
+      "name": "Кнопка «Кромки»",
       "kind": "button",
-      "refersTo": "button-blue",
-      "description": "Синяя заливка основного действия на бумаге.",
-      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-button ds-button-blue\">Смотреть сад</button></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-preview .ds-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; padding: .66rem 1.12rem; background: transparent; border: 1px solid transparent; color: inherit; text-decoration: none; text-align: center; font-size: .93rem; font-weight: 650; line-height: 1.24; transition: background-color .18s, border-color .18s, color .18s; } .ds-preview .ds-button-blue { background: var(--blue, #1829d4); color: var(--white, #faf8f1); } .ds-preview .ds-button-blue:hover { background: var(--blue-hover, #1322ad); } .ds-preview .ds-button:disabled { background: #d0cfc4; color: #454639; }"
+      "refersTo": "studio-button",
+      "description": "Пройти по саду",
+      "html": "<button class=\"demo-action\" type=\"button\">Пройти по саду</button>",
+      "css": ".demo-action {font:650 .92rem/1.28 Golos,system-ui,sans-serif; min-height:48px; padding:.68rem 1rem; border:1px solid transparent; background:#f1e7c9; color:#17231d;} .demo-action:hover {background:#fff8df} .demo-action:focus-visible {outline:2px solid currentColor;outline-offset:4px}"
     },
     {
-      "name": "Контурная кнопка",
+      "name": "Кнопка «Партии»",
       "kind": "button",
-      "refersTo": "button-border",
-      "description": "Чернильная рамка соседнего действия на бумаге.",
-      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-button ds-button-border\">Попробовать каталог</button></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-preview .ds-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; padding: .66rem 1.12rem; background: transparent; border: 1px solid transparent; color: inherit; text-decoration: none; text-align: center; font-size: .93rem; font-weight: 650; line-height: 1.24; transition: background-color .18s, border-color .18s, color .18s; } .ds-preview .ds-button-border { border-color: var(--ink, #161712); } .ds-preview .ds-button-border:hover { border-color: var(--blue, #1829d4); color: var(--blue, #1829d4); background: #e8ebfb; } .ds-preview .ds-button:disabled { background: #d0cfc4; color: #454639; }"
+      "refersTo": "nursery-button",
+      "description": "Проверить наличие",
+      "html": "<button class=\"demo-action\" type=\"button\">Проверить наличие</button>",
+      "css": ".demo-action {font:650 .92rem/1.28 Golos,system-ui,sans-serif; min-height:48px; padding:.68rem 1rem; border:1px solid transparent; background:#5a2920; color:#fff9ee;} .demo-action:hover {background:#783d31} .demo-action:focus-visible {outline:2px solid currentColor;outline-offset:4px}"
     },
     {
-      "name": "Светлая кнопка",
+      "name": "Кнопка панели",
       "kind": "button",
-      "refersTo": "button-paper",
-      "description": "Светлая плашка основного действия на ультрамарине.",
-      "html": "<div class=\"ds-preview ds-dark\"><button type=\"button\" class=\"ds-button ds-button-paper\">Написать в Telegram</button></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; } .ds-preview.ds-dark { background: var(--blue, #1829d4); color: var(--white, #faf8f1); padding: 20px; } .ds-preview.ds-dark :focus-visible { outline-color: var(--white, #faf8f1); } .ds-preview .ds-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; padding: .66rem 1.12rem; background: transparent; border: 1px solid transparent; color: inherit; text-decoration: none; text-align: center; font-size: .93rem; font-weight: 650; line-height: 1.24; transition: background-color .18s, border-color .18s, color .18s; } .ds-preview .ds-button-paper { background: var(--white, #faf8f1); color: var(--blue, #1829d4); } .ds-preview .ds-button-paper:hover { background: var(--blue-soft, #dce1ff); } .ds-preview .ds-button:disabled { background: #d0cfc4; color: #454639; }"
-    },
-    {
-      "name": "Светлая контурная кнопка",
-      "kind": "button",
-      "refersTo": "button-light-outline",
-      "description": "Светлая рамка соседнего действия на ультрамарине.",
-      "html": "<div class=\"ds-preview ds-dark\"><button type=\"button\" class=\"ds-button ds-button-light-outline\">QR сайта</button></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; } .ds-preview.ds-dark { background: var(--blue, #1829d4); color: var(--white, #faf8f1); padding: 20px; } .ds-preview.ds-dark :focus-visible { outline-color: var(--white, #faf8f1); } .ds-preview .ds-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; padding: .66rem 1.12rem; background: transparent; border: 1px solid transparent; color: inherit; text-decoration: none; text-align: center; font-size: .93rem; font-weight: 650; line-height: 1.24; transition: background-color .18s, border-color .18s, color .18s; } .ds-preview .ds-button-light-outline { border-color: #b7c0ff; color: var(--white, #faf8f1); } .ds-preview .ds-button-light-outline:hover { background: var(--blue-hover, #1322ad); border-color: var(--white, #faf8f1); } .ds-preview .ds-button:disabled { background: #d0cfc4; color: #454639; }"
-    },
-    {
-      "name": "Навигация",
-      "kind": "nav",
-      "description": "Текстовые ссылки шапки и синяя ссылка для связи.",
-      "html": "<div class=\"ds-preview\"><nav class=\"ds-nav\" aria-label=\"Разделы сайта\"><a href=\"#studio\">Сад</a><a href=\"#nursery\">Питомник</a><a href=\"#work\">Мои работы</a><a class=\"ds-nav-contact\" href=\"#contact\">Связаться</a></nav></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 54px); margin-left: auto; } .ds-nav { font-size: .9rem; } .ds-nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 550; white-space: nowrap; } .ds-nav .ds-nav-contact { color: var(--blue, #1829d4); } .ds-nav a:hover { text-decoration: underline; } .ds-nav a { color: inherit; }"
-    },
-    {
-      "name": "Выбор сезона",
-      "kind": "chip",
-      "refersTo": "season-choice",
-      "description": "Осень и зима переключают правый кадр сезонного сравнения.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-season\" role=\"group\" aria-label=\"С чем сравнить летний сад\"><button type=\"button\" aria-pressed=\"false\">Осень</button><button type=\"button\" aria-pressed=\"true\">Зима</button></div></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-season { display: inline-flex; gap: 3px; flex-shrink: 0; } .ds-season button { min-height: 44px; min-width: 65px; padding: .34rem .65rem; border: 1px solid var(--rule, #a4a296); background: transparent; font-size: .9rem; font-weight: 650; } .ds-season button[aria-pressed=\"true\"] { border-color: var(--blue, #1829d4); background: var(--blue, #1829d4); color: var(--white, #faf8f1); } .ds-season button[aria-pressed=\"false\"]:hover { border-color: var(--blue, #1829d4); color: var(--blue, #1829d4); }"
-    },
-    {
-      "name": "Дата отгрузки",
-      "kind": "chip",
-      "refersTo": "date-choice",
-      "description": "Радиоэлементы меняют дату, по которой ведомость показывает остатки.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-dates\" role=\"group\" aria-label=\"Дата отгрузки\"><label class=\"ds-date\"><input type=\"radio\" name=\"ds-delivery\" checked><span>10 декабря</span></label><label class=\"ds-date\"><input type=\"radio\" name=\"ds-delivery\"><span>17 декабря</span></label></div></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-dates { display: flex; align-items: stretch; gap: 4px; } .ds-date { display: block; position: relative; } .ds-date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .ds-date span { display: flex; min-height: 44px; align-items: center; padding: .42rem .9rem; border: 1px solid var(--rule, #a4a296); font-size: .92rem; font-weight: 650; } .ds-date input:checked + span { background: var(--blue, #1829d4); border-color: var(--blue, #1829d4); color: var(--white, #faf8f1); } .ds-date input:not(:checked):hover + span { border-color: var(--blue, #1829d4); color: var(--blue, #1829d4); } .ds-date input:focus-visible + span { outline: 2px solid var(--blue, #1829d4); outline-offset: 3px; }"
-    },
-    {
-      "name": "Количество растений",
-      "kind": "custom",
-      "refersTo": "quantity-button",
-      "description": "Две квадратные кнопки окружают число с табличными цифрами.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-quantity\" role=\"group\" aria-label=\"Количество растений\"><button type=\"button\" aria-label=\"Убрать 1 шт.\"></button><output aria-label=\"Количество\">12</output><button type=\"button\" class=\"ds-add\" aria-label=\"Добавить 1 шт.\"></button></div></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-quantity { display: flex; align-items: center; } .ds-quantity button { position: relative; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule, #a4a296); background: transparent; } .ds-quantity button::before, .ds-quantity .ds-add::after { position: absolute; content: \"\"; width: 12px; height: 1px; top: 50%; left: 50%; background: currentColor; transform: translate(-50%, -50%); } .ds-quantity .ds-add::after { transform: translate(-50%, -50%) rotate(90deg); } .ds-quantity button:hover:not(:disabled) { border-color: var(--blue, #1829d4); background: var(--blue, #1829d4); color: var(--white, #faf8f1); } .ds-quantity button:disabled { color: #77786a; } .ds-quantity output { display: grid; place-items: center; width: 35px; height: 44px; border-block: 1px solid var(--rule, #a4a296); font-size: .94rem; font-variant-numeric: tabular-nums; }"
-    },
-    {
-      "name": "Черновик запроса",
-      "kind": "input",
-      "refersTo": "draft-field",
-      "description": "Редактируемое многострочное поле с бумажным фоном и синим курсором.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-draft\"><label>Черновик запроса<textarea rows=\"3\">Добрый день! Уточните, пожалуйста, наличие и условия отгрузки.</textarea></label></div></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-draft { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule, #a4a296); } .ds-draft label { font-weight: 650; } .ds-draft textarea { display: block; width: 100%; margin-top: .6rem; padding: .8rem; resize: vertical; color: var(--ink, #161712); caret-color: var(--blue, #1829d4); background: var(--paper, #efede5); border: 1px solid var(--rule, #a4a296); border-radius: 0; } .ds-draft textarea { font-weight: 400; }"
-    },
-    {
-      "name": "Строка проекта",
-      "kind": "card",
-      "refersTo": "project-row",
-      "description": "Заголовок, краткое описание и ссылка лежат между горизонтальными линиями.",
-      "html": "<div class=\"ds-preview\"><div class=\"ds-projects\"><article><h3>LSBus</h3><p>Каталог автобусов с подбором по вместимости. Дата, время и маршрут сразу попадают в заявку.</p><a href=\"https://lsbus.spb.ru/\">Открыть LSBus</a></article></div></div>",
-      "css": ".ds-preview { font: 400 1rem/1.53 var(--font, Golos, system-ui, sans-serif); color: var(--ink, #161712); } .ds-preview button, .ds-preview textarea { font: inherit; color: inherit; box-sizing: border-box; } .ds-preview :focus-visible { outline: 2px solid var(--blue, #1829d4); outline-offset: 4px; }  .ds-projects { border-top: 1px solid var(--ink, #161712); } .ds-projects article { padding-block: 21px; border-bottom: 1px solid var(--rule, #a4a296); } .ds-projects h3 { font-weight: 780; line-height: .97; letter-spacing: -.032em; } .ds-projects h3 { font-size: clamp(1.45rem, 3.1vw, 2.7rem); line-height: 1; } .ds-projects p { max-width: 38rem; margin: .55rem 0 .7rem; color: var(--muted, #4a4b41); } .ds-projects a { color: var(--blue, #1829d4); font-weight: 650; font-size: .95rem; } .ds-projects h3 { margin: 0; } .ds-projects a { text-underline-offset: .22em; }"
+      "refersTo": "panel-button",
+      "description": "Открыть Кромку",
+      "html": "<button class=\"demo-action\" type=\"button\">Открыть Кромку</button>",
+      "css": ".demo-action {font:650 .92rem/1.28 Golos,system-ui,sans-serif; min-height:48px; padding:.68rem 1rem; border:1px solid transparent; background:#f0eeff; color:#1b1930;} .demo-action:hover {background:#dcd7ff} .demo-action:focus-visible {outline:2px solid currentColor;outline-offset:4px}"
     }
   ],
   "narrative": {
-    "northStar": "Разрез сада на ультрамарине",
-    "overview": "Сад показан как выставочный образец. Фотография раскрывает грунт и корни, а крупный кириллический гротеск, бумажный фон и тонкие линии собирают работы и интерактивные примеры в одну экспозицию.",
+    "northStar": "Две самостоятельные демонстрации",
+    "overview": "Кромка ведёт через детали сада к брифу. Партия ведёт от наличия на дату к запросу на поставку.",
     "keyCharacteristics": [
-      "Крупные плотные заголовки и короткие подписи.",
-      "Тёплая бумага, чернильный текст и насыщенный ультрамарин.",
-      "Фотографии крупным планом, прямоугольные поля, ровные горизонтали."
-    ],
-    "dos": [
-      "Сохранять общую кромку фотографий, набора и горизонтальных линий.",
-      "Повторять числовое значение дефицита текстом рядом со шкалой.",
-      "Сохранять одинаковый ракурс в обоих кадрах сезонного сравнения."
+      "Тёмная съёмка для студии",
+      "Яркий тепличный первый экран для питомника",
+      "Отдельные прямые ссылки и QR для показа"
     ]
   }
 }
