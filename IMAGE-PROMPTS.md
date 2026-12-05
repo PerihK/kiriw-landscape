@@ -147,3 +147,29 @@ Use case photorealistic-natural. Horizontal 4:3 close architectural photography 
 ```text
 Use case photorealistic-natural. 4:3 wide landscape architecture editorial photograph of a large clean physical model of one forest-garden site on a mossy grey studio table. Low camera perspective shows a relaxed relief model of pale paper and off-white plaster with fine horizontal topographic strata, a cut reflecting pool, building footprint, pale gravel paths, discreet forest areas including a few small dark preserved model shrubs. A person's hands are absent. One tall window on left makes late-afternoon shadow glide across the model. Studio background dark quiet green fitting an upscale contemporary landscape architecture studio. Extremely tangible, poignant design object. No ruler, no logos, no text, no diagrams or writing on the model. Landscape ratio.
 ```
+
+# Новая главная «Кромки»
+
+## Вход между стальными стенами
+
+Файлы в `dist/assets/` — `kromka-threshold.webp`, `kromka-threshold-mobile.webp`, `kromka-threshold-share.jpg`.
+
+```text
+Create one extraordinary photographic hero for a high-end real landscape architecture portfolio, horizontal 16:9. Entire scene a refined garden entrance photographed head-on at eye level by an architectural photographer, wonderfully graphic asymmetrical geometry. A gigantic flat weathered dark vermilion red corten steel wall stretches vertically from lower left to high in the center-left, with a precise full-height narrow rectangular slot through it at about 45 PERCENT of the image width. Through the slot the sun catches silver birch bark, lush pale chartreuse tiny fern and restrained white birch woodland in the distance. A broad slab of pale cool grey limestone starts in the bottom center and leads to the narrow portal, then you see just slender strips of planting and forest. To the right of that rectangular opening, a deep green fern bed and one old silver birch in the upper right foreground. Tiny drops of rain, earthy real surfaces, silvery bright cloudy atmospheric sky only through the trunks. Red oxide material dominates 35 percent of image; palettes burnt iron, silver, green, warmth from finely visible oxidation streaks, no orange lighting. Architectural composition so memorable it reads in one glance. Hard modern line against a slightly curved organic shadow. It is an authentic, exceptionally realistic garden built within human proportions, not a futuristic building. Minimal subject count, sense of depth through the slit, sober edit and plant forms. Right bottom will take a small opaque caption so put important small details above that zone. Central 55 percent must hold the portal and both iron and foliage in a vertical crop. No humans, no logos, no text, no graphics, no artifice, no borders, no architecture house facade, no mountains, no large overexposed sky, no centered red object against a fake solid background.
+```
+
+## Макет лесного сада
+
+Файл — `dist/assets/kromka-desk.webp`.
+
+```text
+Photorealistic editorial flat lay of a real landscape architecture workshop model on a warm cream worktable, 4:3 landscape, directly 90 degree top down. Squarish wood-framed site model is most of the picture, with one elongated dark narrow pond across the upper-right third (at 68 percent x, 35 percent y), left half a winding thin ivory path curving from bottom center past a cluster of small birch woodland crowns at roughly 30 percent x 35 percent y, and a small timber pavilion volume at the top center. Forest modeled in dark fern green sponge and dried foliage with dozens of tiny individual distinct tree shapes, pale matte limestone promenade, warm plywood borders and garden slope made of thin layers of natural paper contour cuts. Real vellum on desk underneath, natural soft light from upper left, high end architecture atelier field notebook, dramatic but precise and tactile, natural textures and restrained muted colors. Strictly top down with no perspective horizon. No hands, no text, no numbers, no markings or scales on the board, no drafting tools or plant tags, no logos, no collage.
+```
+
+## Берёза у пруда
+
+Файл — `dist/assets/kromka-birch.webp`.
+
+```text
+Generate one landscape architecture editorial photograph for the finale of an independent Scandinavian-Russian garden architect's website. 3:2 landscape, cropped safely in center, photoreal editorial photography. A quiet old multi-stem silver birch, one of the trees kept from the original woodland before a new garden was designed, crisp tactile bark and visible small mossy roots with delicate ferns. Left foreground large gracefully leaning trunks and tiny branch shadows, tones of ash white and warm gray in honey shade, behind them a low dark rim of a single still reflecting pool and a pocket of mist with a few thinner birches, texture-rich seed heads, distant charred timber structure mostly obscured, cool beech, forest olive and amber mix. Walk down at nearly ground-level, late afternoon side-light catching birch bark and no direct sun, photograph on Kodak Portra medium format, subtle natural grain, sense of depth. Favor silvery trunks anchoring the left of the photo with their base in the middle near the third and ferns and shadow filling the right. Photorealistic focus with no graphics, no designers, no lettering or watermark, no frame, no overlay. Editorial note about preserving the things which were already on the landscape site. Full bleed composition; this is a close-up architecture photograph of one distinctive living tree in a garden, not a generic stock forest scene.
+```

@@ -167,11 +167,6 @@ function useScrollMotion() {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const entries = [...document.querySelectorAll("[data-enter]")];
   const hero = document.querySelector(".hero");
-  const sequence = document.querySelector("[data-sequence]");
-  const steps = sequence ? [...sequence.querySelectorAll(".sequence-step")] : [];
-  const scenes = sequence ? [...sequence.querySelectorAll(".sequence-media img")] : [];
-  const media = sequence?.querySelector(".sequence-media");
-  const sceneLinks = sequence ? [...sequence.querySelectorAll(".scene-nav a")] : [];
 
   if (!motion.matches && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((items) => {
@@ -187,37 +182,17 @@ function useScrollMotion() {
     });
   }
 
-  if (!hero && !sequence) return;
+  if (!hero) return;
   let queued = false;
-  let current = -1;
   function paint() {
     queued = false;
     if (motion.matches) return;
-    if (hero) {
-      const box = hero.getBoundingClientRect();
-      if (box.bottom > 0) {
-        const travel = Math.min(1, Math.max(0, -box.top / box.height));
-        hero.style.setProperty("--hero-pan", `${travel * box.height * .11}px`);
-        hero.style.setProperty("--hero-scale", String(1 + .055 * travel));
-      }
+    const box = hero.getBoundingClientRect();
+    if (box.bottom > 0) {
+      const travel = Math.min(1, Math.max(0, -box.top / box.height));
+      hero.style.setProperty("--hero-pan", `${travel * box.height * .11}px`);
+      hero.style.setProperty("--hero-scale", String(1 + .055 * travel));
     }
-
-    if (!sequence) return;
-    const frame = steps[0].clientHeight;
-    if (!frame) return;
-    const offset = -sequence.getBoundingClientRect().top;
-    const index = Math.max(0, Math.min(steps.length - 1, Math.floor((offset + frame * .36) / frame)));
-    if (current !== index) {
-      current = index;
-      sequence.dataset.scene = String(index);
-      scenes.forEach((scene, i) => scene.classList.toggle("is-scene", i === index));
-      sceneLinks.forEach((link, i) => {
-        if (i === index) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    }
-    const progress = Math.max(0, Math.min(1, (offset - index * frame) / frame));
-    media.style.setProperty("--scene-scale", String(1.02 + .065 * progress));
   }
 
   function schedule() {
@@ -226,10 +201,9 @@ function useScrollMotion() {
     requestAnimationFrame(paint);
   }
   function toggle() {
-    sequence?.classList.toggle("has-motion", !motion.matches);
     if (motion.matches) {
-      hero?.style.removeProperty("--hero-pan");
-      hero?.style.removeProperty("--hero-scale");
+      hero.style.removeProperty("--hero-pan");
+      hero.style.removeProperty("--hero-scale");
     } else {
       paint();
     }
@@ -247,7 +221,7 @@ document.querySelectorAll("[data-picker]").forEach(bindPicker);
 const form = document.querySelector("#brief-form");
 if (form) bindBrief(form);
 
-if (document.querySelector(".main-hero")) {
+if (document.querySelector(".cover-plate")) {
   const oldSections = { "#project": "projects/forest/#project", "#seasons": "projects/forest/#seasons", "#brief": "brief/" };
   function followOldSection() {
     if (Object.hasOwn(oldSections, location.hash)) location.replace(oldSections[location.hash]);
