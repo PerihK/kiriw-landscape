@@ -11,8 +11,8 @@
       },
       {
         "name": "studio-parallax",
-        "value": "0.16 × scroll, max 95px",
-        "purpose": "Смещение кадра сада на прокрутке."
+        "value": "0.11 × framed scroll, scale 1–1.055",
+        "purpose": "Смещение обложки, пока она видна."
       }
     ],
     "breakpoints": [
@@ -43,9 +43,9 @@
       "name": "Кнопка «Кромки»",
       "kind": "button",
       "refersTo": "studio-button",
-      "description": "Пройти по саду",
-      "html": "<button class=\"demo-action\" type=\"button\">Пройти по саду</button>",
-      "css": ".demo-action {font:650 .92rem/1.28 Golos,system-ui,sans-serif; min-height:48px; padding:.68rem 1rem; border:1px solid transparent; background:#f1e7c9; color:#17231d;} .demo-action:hover {background:#fff8df} .demo-action:focus-visible {outline:2px solid currentColor;outline-offset:4px}"
+      "description": "Смотреть проекты",
+      "html": "<button class=\"demo-action\" type=\"button\">Смотреть проекты</button>",
+      "css": ".demo-action {font:650 .92rem/1.28 Golos,system-ui,sans-serif; min-height:48px; padding:.68rem 1rem; border:1px solid transparent; background:#e4edaa; color:#17231d;} .demo-action:hover {background:#f0f8c5} .demo-action:focus-visible {outline:2px solid currentColor;outline-offset:4px}"
     },
     {
       "name": "Кнопка «Партии»",

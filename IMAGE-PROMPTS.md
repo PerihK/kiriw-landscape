@@ -95,3 +95,55 @@ Use case photorealistic-natural. Portrait 4:5 image for a contemporary landscape
 ```text
 Use case photorealistic-natural. Premium physical nursery stock editorial photograph, wide 3:2 area cropped to 4:3 safe. A set of three ordinary distinct woody nursery specimens, each with a lush organic silhouette, carefully staged across a simple washed birch plywood bench in a functioning ornamental nursery greenhouse. Foreground to midground full plants in black grow containers: a young pale cream flowerhead hydrangea, a compact dark evergreen dwarf pine, tall honey-colored feather reed-grass. Generous space between plants so every one reads, especially silhouettes. Behind them only clean acid yellow-green translucent greenhouse sun cloth and softly lit horizontal framing. Hard bright midday side light draws crisp natural foliage shadows across the backdrop like a specimen department product photoshoot. Stark alive leaf matter, tactile soil at the pots, light olive canvas, unusual fresh electric chartreuse daylight accent supported by earthy greens. Sharp professional commercial photography, practical appealing scale, no decorative blooms, no people, no signage, no writing or watermark, no frame or text overlay. Rootstock catalogue look at an expensive graphic design level.
 ```
+
+# Многостраничная «Кромка»
+
+Шесть новых кадров созданы встроенным ImageGen. Обложки подготовлены отдельно для мобильного и предпросмотра в мессенджерах.
+
+## Обложка «Кромки»
+
+Файлы в `dist/assets/` — `kromka-canopy.webp`, `kromka-canopy-mobile.webp`, `canopy-share.jpg`.
+
+```text
+Use case photorealistic-natural, luxury contemporary landscape architecture editorial photograph and website cover. Horizontal 16:9. A near vertical aerial view, at a slight 20 degree oblique tilt, of a large mature northern private garden at the edge of a birch and pine forest. Rich dark forest green canopies with texture, pass through a deliberate series of very simple broad pale white limestone steps and a curving walkway cutting diagonally up from bottom right across center to a pale courtyard on the top right. A small restrained charcoal timber roof hovers in the upper right between trees. Calm dark shallow black mirror water tucked into garden. Tiny golden plant heads, shadows and whispers of mist. Midday filtered overcast natural light with gentle directed silver highlights on white stone, dramatic dark canopy on the LEFT half kept largely intact as a typography-safe depth field. Editorial film grain, deeply organic edges, exquisite design, distinctly authored spatial composition. Natural Urals forest habitat, photoreal shot by great architectural photographer. No humans, no markings, no signage, no white blank space, no graphic overlays. Path and forest should read in a centered vertically cropped view.
+```
+
+## Обложка «Тёплого склона»
+
+Файлы в `dist/assets/` — `slope-cover.webp`, `slope-cover-mobile.webp`, `slope-share.jpg`.
+
+```text
+Use case photorealistic-natural. Extra-wide 16:9 architectural photograph of a very distinctly designed private garden on a high sandy slope, a contemporary light limestone retaining wall and low outdoor bench follow contour lines, one remarkable curved pale crushed stone path bends from bottom center past a staggered pair of low russet concrete terraces to a beautiful long horizon at eye level. Stipa-like grasses, hardy catmint and low sage, some bright small violet flowers, dark mountain pine in discrete groups, distant pines. Flat low afternoon sun with clear warm shadows and butter yellow sky, stone and chalk colors, honest built details. Art directed high-end garden magazine spatial photography. No people, text, frame or logo. Leave dimmer shadows center-left for overlaid type, cover should also work cropped to middle portrait, keep main curve legible.
+```
+
+## Ступени на склоне
+
+Файлы в `dist/assets/` — `slope-detail.webp`.
+
+```text
+Use case photorealistic-natural. Horizontal 4:3 architectural detail photo of a private sandy-slope garden, tactile closeup of low layered pale limestone retaining walls, broad squared limestone stair caps and honey-colored tufted drought tolerant grasses and muted purple catmint at the landing. The staircase ascends diagonally from lower left to middle right, recurring horizontal sharp edges in companion with soft undulating planting, afternoon sun, warm shadow, quiet palette sand cream and dull lavender, immaculate landscaping but neither sterile nor perfect. Authentic photographic material study, very premium landscape book. No people, labels, frame, text or logos.
+```
+
+## Обложка «Тихого двора»
+
+Файлы в `dist/assets/` — `court-cover.webp`, `court-cover-mobile.webp`, `court-share.jpg`.
+
+```text
+Use case photorealistic-natural. Extra-wide 16:9 private urban courtyard designed by a top modern landscape studio. A real narrow rectangular courtyard enclosed by charcoal-brown brick volumes and one high warm brown brick wall. Against the right runs a bronze grated water rill and thin reflective black slate, a two-stem mature mountain ash with airy bronze leaves at the center, clumps of striped grasses, fern, hosta, exquisite minimal salvaged brick terrace with carefully crafted projecting bench. Photo at dusk, lights grazing the wall and amber reflections but enough daylight and contrast. Angular view from one open doorway into courtyard, both powerfully graphic shadows and believable handcrafted materials. Olive, rust, aubergine dark accents, warm copper. Atmosphere of a sophisticated architecture magazine, detailed and clearly a very different site from a rural garden. No people, no text, no markup or graphics. Left bottom darker; a crop to portrait still reads the central tree and terrace.
+```
+
+## Материалы двора
+
+Файлы в `dist/assets/` — `court-detail.webp`.
+
+```text
+Use case photorealistic-natural. Horizontal 4:3 close architectural photography of a contemporary intimate urban courtyard micro-garden at blue hour. The hand-laid deep chocolate and rusty salvaged brick terrace is in the left half, a narrow black water rill reflecting a continuous subtle warm light line along the ground curves toward the back, and dark glossy generous heart-shaped hosta leaves and foggy fern line one low edge. Photoreal nighttime design detail with a visible joint in materials. Restrained amber, deep green, burgundy brown, and directional light. One beautiful precise composition, finely textured magazine print. No figures, graphics or text.
+```
+
+## Макет участка
+
+Файлы в `dist/assets/` — `kromka-model.webp`.
+
+```text
+Use case photorealistic-natural. 4:3 wide landscape architecture editorial photograph of a large clean physical model of one forest-garden site on a mossy grey studio table. Low camera perspective shows a relaxed relief model of pale paper and off-white plaster with fine horizontal topographic strata, a cut reflecting pool, building footprint, pale gravel paths, discreet forest areas including a few small dark preserved model shrubs. A person's hands are absent. One tall window on left makes late-afternoon shadow glide across the model. Studio background dark quiet green fitting an upscale contemporary landscape architecture studio. Extremely tangible, poignant design object. No ruler, no logos, no text, no diagrams or writing on the model. Landscape ratio.
+```
