@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#181f1b">
-  <meta name="description" content="Черновик брифа на ландшафтный проект. Выберите задачу и добавьте детали участка.">
+  <meta name="theme-color" content="#0e1410">
+  <meta name="description" content="Интерактивный черновик брифа на ландшафтный проект в студии Кромка.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Бриф на сад — Кромка">
   <meta property="og:description" content="Черновик брифа на ландшафтный проект. Выберите задачу и добавьте детали участка.">
@@ -13,78 +13,126 @@
   <link rel="canonical" href="https://perihk.github.io/kiriw-landscape/studio/brief/">
   <link rel="icon" href="../../assets/icon-studio.png" type="image/png">
   <link rel="preload" href="../../assets/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/../shared.css">
-  <link rel="stylesheet" href="../studio.css?v=4">
-  <script type="module" src="../studio.js?v=4"></script>
+  <link rel="stylesheet" href="../../shared.css">
+  <link rel="stylesheet" href="../studio.css?v=7">
+  <script type="module" src="../studio.js?v=7"></script>
   <title>Бриф на сад — Кромка</title>
 </head>
-<body class="">
+<body>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="mast">
+
+  <header class="mast is-solid">
     <div class="wrap mast-inner">
       <a class="mark" href="../" aria-label="Кромка, главная">кромка<span>.</span></a>
-      <nav aria-label="Разделы сайта"><a href="../projects/">Проекты</a><a href="../approach/">Как работаем</a><a href="../brief/" aria-current="page">Бриф</a></nav>
-      <a class="mast-cta" href="https://t.me/KiriwPerih">Кирилл в Telegram</a>
+      <nav aria-label="Разделы сайта">
+        <a href="../projects/">Проекты</a>
+        <a href="../#seasons-home">Сезоны</a>
+        <a href="../approach/">Мастерская</a>
+        <a href="../brief/" aria-current="page">Бриф</a>
+      </nav>
+      <a class="mast-cta" href="https://t.me/KiriwPerih" target="_blank" rel="noopener" data-magnetic>Обсудить сад</a>
+      <button class="mast-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
-  <main id="main">
 
-<section class="inner-intro section-pad brief-intro">
-  <div class="wrap"><h1>Бриф на сад<span>.</span></h1><p>Соберите основные детали участка в один черновик. Его можно отредактировать и скопировать.</p></div>
-</section>
-<section class="brief-page" aria-label="Интерактивный бриф">
-  <div class="wrap brief-layout">
-    <div class="brief-copy">
-      <p class="brief-context" id="brief-context" hidden></p>
-      <noscript><p>Для интерактивного брифа включите JavaScript.</p></noscript>
-      <form id="brief-form">
-        <fieldset>
-          <legend>Задача</legend>
-          <div class="form-options">
-            <label><input type="radio" name="task" value="Спроектировать сад с нуля" checked><span>Новый сад</span></label>
-            <label><input type="radio" name="task" value="Обновить существующий сад"><span>Обновить сад</span></label>
-            <label><input type="radio" name="task" value="Доработать часть участка"><span>Часть участка</span></label>
-          </div>
-        </fieldset>
-        <div class="field-pair">
-          <label>Площадь
-            <select name="area">
-              <option>Уточняется</option><option>До 8 соток</option><option>8–15 соток</option><option>16–25 соток</option><option>Более 25 соток</option>
-            </select>
-          </label>
-          <label>Когда хотелось бы начать?
-            <select name="date">
-              <option>Обсудить сроки</option><option>В ближайший сезон</option><option>Через год или позже</option>
-            </select>
-          </label>
-        </div>
-        <label for="brief-note">Что важно сохранить или изменить?</label>
-        <textarea id="brief-note" rows="4" maxlength="400" placeholder="Например, сохранить берёзы и сделать место для ужина на улице"></textarea>
-        <button type="submit" class="button filled">Собрать черновик</button>
-      </form>
-      <div id="brief-result" class="brief-result" hidden>
-        <label for="brief-text">Черновик брифа</label>
-        <textarea id="brief-text" rows="7"></textarea>
-        <div class="inline-actions"><button type="button" class="button outline" id="brief-copy">Скопировать бриф</button><p role="status" id="brief-status"></p></div>
-      </div>
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="../"><small>00</small>Главная</a>
+      <a href="../projects/"><small>01</small>Проекты</a>
+      <a href="../approach/"><small>02</small>Мастерская</a>
+      <a href="../brief/"><small>03</small>Бриф на сад</a>
+    </nav>
+    <div class="drawer-foot">
+      <span>Концепт Кирилла Периха</span>
+      <a class="button filled" href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
-    <aside class="brief-aside">
-      <img src="../../assets/studio-detail.webp" alt="Каменная дорожка между злаками" width="960" height="1200" loading="lazy" decoding="async">
-      <h2>Что подготовить.</h2>
-      <ul><li>Схему участка или кадастровый план.</li><li>Фото из дома и с границ участка.</li><li>Список того, что хочется сохранить.</li></ul>
-    </aside>
   </div>
-</section>
 
+  <main id="main">
+    <section class="inner-intro brief-intro">
+      <div class="wrap">
+        <p class="eyebrow">Обсуждение участка</p>
+        <h1>Бриф на сад<span>.</span></h1>
+        <p>Соберите ключевые параметры участка в готовый черновик за 30 секунд. Его можно отредактировать, скопировать или отправить сразу в Telegram.</p>
+      </div>
+    </section>
+
+    <section class="brief-page" aria-label="Интерактивный бриф">
+      <div class="wrap brief-layout">
+        <div class="brief-copy">
+          <p class="brief-context" id="brief-context" hidden></p>
+          <noscript><p>Для интерактивного брифа включите JavaScript.</p></noscript>
+          <form id="brief-form">
+            <fieldset>
+              <legend>01 · Задача</legend>
+              <div class="form-options">
+                <label><input type="radio" name="task" value="Спроектировать сад с нуля" checked><span>Новый сад</span></label>
+                <label><input type="radio" name="task" value="Обновить существующий сад"><span>Обновить сад</span></label>
+                <label><input type="radio" name="task" value="Доработать часть участка"><span>Часть участка</span></label>
+              </div>
+            </fieldset>
+            <div class="field-pair">
+              <label>02 · Площадь
+                <select name="area">
+                  <option>Уточняется</option>
+                  <option>До 8 соток</option>
+                  <option>8–15 соток</option>
+                  <option>16–25 соток</option>
+                  <option>Более 25 соток</option>
+                </select>
+              </label>
+              <label>03 · Когда начать?
+                <select name="date">
+                  <option>Обсудить сроки</option>
+                  <option>В ближайший сезон</option>
+                  <option>Через год или позже</option>
+                </select>
+              </label>
+            </div>
+            <label for="brief-note">04 · Что важно сохранить или изменить?</label>
+            <textarea id="brief-note" rows="4" maxlength="400" placeholder="Например: сохранить старые берёзы у края участка и сделать тихое место для вечернего ужина у воды"></textarea>
+            <button type="submit" class="button filled" data-magnetic>Собрать черновик <i class="arrow-line" aria-hidden="true"></i></button>
+          </form>
+
+          <div id="brief-result" class="brief-result" hidden>
+            <label for="brief-text">Готовый черновик брифа</label>
+            <textarea id="brief-text" rows="7"></textarea>
+            <div class="inline-actions">
+              <button type="button" class="button filled" id="brief-copy">Скопировать текст</button>
+              <a class="button outline" id="brief-tg" href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Открыть в Telegram</a>
+            </div>
+            <p role="status" id="brief-status" style="margin-top:.7rem;"></p>
+          </div>
+        </div>
+
+        <aside class="brief-aside" data-enter>
+          <figure data-curtain>
+            <img src="../../assets/studio-detail.webp" alt="Каменная дорожка между злаками и папоротниками" width="960" height="1200" loading="lazy" decoding="async">
+          </figure>
+          <h2>Что подготовить.</h2>
+          <ul>
+            <li>Схему участка или кадастровый план.</li>
+            <li>Несколько фотографий из окон дома и с границ участка.</li>
+            <li>Список деревьев, видов или зон, которые точно хочется сохранить.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
   </main>
+
   <footer class="foot">
     <div class="wrap">
       <div class="foot-main">
         <h2>Сады в деталях.</h2>
-        <a class="button filled" href="../projects/">Смотреть проекты</a>
+        <a class="button filled" href="../projects/" data-magnetic>Смотреть проекты <i class="arrow-line" aria-hidden="true"></i></a>
       </div>
       <div class="foot-links">
-        <a href="../projects/">Все проекты</a><a href="../approach/">Как работаем</a><a href="https://t.me/KiriwPerih">Написать Кириллу</a>
+        <a href="../">Главная</a>
+        <a href="../projects/">Все проекты</a>
+        <a href="../approach/">Мастерская</a>
+        <a href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Написать Кириллу</a>
       </div>
       <p class="foot-note">«Кромка» — авторский веб-концепт Кирилла Периха. Сады и их параметры созданы для демонстрации.</p>
     </div>

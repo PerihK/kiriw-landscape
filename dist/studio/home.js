@@ -1,205 +1,217 @@
-const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function bindWalk(walk) {
-  const section = walk.parentElement;
-  const frames = [...walk.querySelectorAll(".walk-frame")];
-  const links = [...walk.querySelectorAll(".walk-index a")];
-  const back = walk.querySelector("[data-walk-back]");
-  const next = walk.querySelector("[data-walk-next]");
-  const onward = walk.querySelector(".walk-onward");
-  const status = walk.querySelector(".walk-status");
+/* ============ OPENING CURTAIN & HERO CHOREOGRAPHY ============ */
+function initCurtain() {
+  const curtain = document.querySelector(".curtain");
+  if (!curtain) return;
 
-  let current = -1;
-  let transitionTimer;
-  let wheelTimer;
-  let wheelDelta = 0;
-  let wheelConsumed = false;
-  let touch = null;
-
-  function canTurn(direction) {
-    return current + direction >= 0 && current + direction < frames.length;
+  const alreadySeen = sessionStorage.getItem("kromka_seen") === "1";
+  if (reducedMotion.matches || alreadySeen) {
+    curtain.remove();
+    document.body.classList.remove("hero-pending");
+    document.body.classList.add("hero-ready");
+    return;
   }
 
-  function display(index, announce = true) {
-    if (index === current) return;
+  sessionStorage.setItem("kromka_seen", "1");
 
-    window.clearTimeout(transitionTimer);
-    const previous = frames[current];
-    current = index;
+  const heroImg = document.querySelector(".cinema-media img");
+  const imgReady = heroImg && !heroImg.complete
+    ? new Promise((resolve) => {
+        heroImg.addEventListener("load", resolve, { once: true });
+        heroImg.addEventListener("error", resolve, { once: true });
+        window.setTimeout(resolve, 650);
+      })
+    : Promise.resolve();
 
-    frames.forEach((frame, position) => {
-      const active = position === index;
-      frame.classList.toggle("is-active", active);
-      frame.classList.toggle("is-leaving", frame === previous && !motionPreference.matches);
-      frame.inert = !active;
-      frame.setAttribute("aria-hidden", String(!active));
-    });
+  const minDelay = new Promise((resolve) => window.setTimeout(resolve, 720));
 
-    links.forEach((link, position) => {
-      if (position === index) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-
-    back.disabled = index === 0;
-    next.disabled = index === frames.length - 1;
-    onward.hidden = index !== frames.length - 1;
-
-    if (announce) status.textContent = frames[index].querySelector("h2").textContent;
-    if (previous && !motionPreference.matches) {
-      transitionTimer = window.setTimeout(() => previous.classList.remove("is-leaving"), 550);
-    }
-  }
-
-  function align() {
-    if (Math.abs(section.getBoundingClientRect().top) < 3) return;
-    section.scrollIntoView({ block: "start", behavior: motionPreference.matches ? "instant" : "smooth" });
-  }
-
-  function readyForGesture() {
-    const { top, bottom } = walk.getBoundingClientRect();
-    const viewport = window.visualViewport?.height ?? window.innerHeight;
-    return top <= viewport * .23 && bottom >= viewport * .75;
-  }
-
-  function turn(direction) {
-    if (!canTurn(direction)) return false;
-    display(current + direction);
-    align();
-    return true;
-  }
-
-  function hashScene() {
-    const index = frames.findIndex((frame) => `#${frame.id}` === location.hash);
-    if (index < 0) return false;
-    display(index, false);
-    window.requestAnimationFrame(() => section.scrollIntoView({ block: "start", behavior: "instant" }));
-    return true;
-  }
-
-  walk.classList.add("is-interactive");
-  const openedDirectly = hashScene();
-  if (!openedDirectly) display(0, false);
-  window.addEventListener("hashchange", hashScene);
-
-  links.forEach((link, index) => {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      display(index);
-      align();
-    });
-  });
-  back.addEventListener("click", () => {
-    if (turn(-1) && back.disabled) links[current].focus({ preventScroll: true });
-  });
-  next.addEventListener("click", () => {
-    if (turn(1) && next.disabled) links[current].focus({ preventScroll: true });
-  });
-
-  function waitForWheelIdle() {
-    window.clearTimeout(wheelTimer);
-    wheelTimer = window.setTimeout(() => {
-      wheelDelta = 0;
-      wheelConsumed = false;
-    }, 190);
-  }
-
-  walk.addEventListener("wheel", (event) => {
-    if (event.ctrlKey) return;
-    if (wheelConsumed) {
-      event.preventDefault();
-      waitForWheelIdle();
-      return;
-    }
-    if (!event.cancelable || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-
-    const direction = Math.sign(event.deltaY);
-    if (!readyForGesture() || !canTurn(direction)) {
-      wheelDelta = 0;
-      return;
-    }
-
-    event.preventDefault();
-    waitForWheelIdle();
-    const scale = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? window.innerHeight : 1;
-    const delta = event.deltaY * scale;
-    wheelDelta = Math.sign(wheelDelta) === direction ? wheelDelta + delta : delta;
-    if (Math.abs(wheelDelta) < 24) return;
-
-    wheelConsumed = turn(direction);
-  }, { passive: false });
-
-  walk.addEventListener("touchstart", (event) => {
-    if (event.touches.length !== 1 || !readyForGesture()) {
-      touch = null;
-      return;
-    }
-    const point = event.touches[0];
-    touch = { x: point.clientX, y: point.clientY, direction: 0, distance: 0 };
-  }, { passive: true });
-
-  walk.addEventListener("touchmove", (event) => {
-    if (!touch || event.touches.length !== 1 || !event.cancelable) return;
-    const point = event.touches[0];
-    const dx = point.clientX - touch.x;
-    const dy = touch.y - point.clientY;
-
-    if (!touch.direction) {
-      if (Math.abs(dx) >= 8 && Math.abs(dx) > Math.abs(dy)) {
-        touch = null;
-        return;
-      }
-      if (Math.abs(dy) < 7) return;
-      const direction = Math.sign(dy);
-      if (!canTurn(direction)) {
-        touch = null;
-        return;
-      }
-      touch.direction = direction;
-    }
-
-    event.preventDefault();
-    touch.distance = dy;
-  }, { passive: false });
-
-  walk.addEventListener("touchend", () => {
-    if (touch && touch.distance * touch.direction >= 28) turn(touch.direction);
-    touch = null;
-  }, { passive: true });
-  walk.addEventListener("touchcancel", () => { touch = null; }, { passive: true });
-
-  walk.addEventListener("keydown", (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    switch (event.key) {
-      case "ArrowDown":
-      case "ArrowRight":
-      case "PageDown":
-        if (turn(1)) event.preventDefault();
-        break;
-      case "ArrowUp":
-      case "ArrowLeft":
-      case "PageUp":
-        if (turn(-1)) event.preventDefault();
-        break;
-      default:
-        break;
-    }
+  Promise.all([imgReady, minDelay]).then(() => {
+    curtain.classList.add("is-leaving");
+    window.setTimeout(() => {
+      curtain.classList.add("is-done");
+      document.body.classList.remove("hero-pending");
+      document.body.classList.add("hero-ready");
+    }, 180);
+    window.setTimeout(() => {
+      curtain.remove();
+    }, 1350);
   });
 }
 
-function bindPlot(plot) {
-  const tabs = [...plot.querySelectorAll("[data-layer]")];
+/* ============ SCROLL-DRIVEN WORD-BY-WORD MANIFESTO ============ */
+function initManifesto() {
+  const target = document.querySelector("[data-words]");
+  if (!target) return;
+
+  const words = target.textContent.trim().split(/\s+/);
+  target.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(" ");
+  const spans = [...target.querySelectorAll(".w")];
+
+  if (reducedMotion.matches) {
+    spans.forEach((s) => s.classList.add("is-lit"));
+    return;
+  }
+
+  let queued = false;
+  function update() {
+    queued = false;
+    const rect = target.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const start = vh * 0.86;
+    const end = vh * 0.24;
+    const progress = Math.max(0, Math.min(1, (start - rect.top) / (start - end + rect.height * 0.45)));
+    const litCount = Math.round(progress * spans.length);
+    for (let i = 0; i < spans.length; i += 1) {
+      spans[i].classList.toggle("is-lit", i < litCount);
+    }
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  update();
+}
+
+/* ============ STICKY CINEMATIC FOREST WALK ============ */
+function initWalk() {
+  const track = document.querySelector("[data-walk-track]");
+  if (!track) return;
+
+  const frames = [...track.querySelectorAll(".walk-frame")];
+  const tabs = [...track.querySelectorAll(".walk-index button")];
+  const backBtn = track.querySelector("[data-walk-back]");
+  const nextBtn = track.querySelector("[data-walk-next]");
+  const counterEl = track.querySelector(".walk-counter");
+  const progressBar = track.querySelector(".walk-progress i");
+  const statusEl = track.querySelector(".walk-status");
+
+  let activeIndex = -1;
+  let prevTimer = 0;
+
+  function setFrame(index, announce = false) {
+    if (index === activeIndex || index < 0 || index >= frames.length) return;
+    const oldIndex = activeIndex;
+    activeIndex = index;
+
+    window.clearTimeout(prevTimer);
+    frames.forEach((frame, i) => {
+      frame.classList.toggle("is-active", i === index);
+      frame.classList.toggle("is-prev", i === oldIndex);
+      frame.setAttribute("aria-hidden", String(i !== index));
+    });
+
+    if (oldIndex >= 0) {
+      prevTimer = window.setTimeout(() => {
+        frames[oldIndex]?.classList.remove("is-prev");
+      }, 900);
+    }
+
+    tabs.forEach((tab, i) => {
+      if (i === index) tab.setAttribute("aria-current", "true");
+      else tab.removeAttribute("aria-current");
+    });
+
+    if (backBtn) backBtn.disabled = index === 0;
+    if (nextBtn) nextBtn.disabled = index === frames.length - 1;
+    if (counterEl) counterEl.textContent = `0${index + 1} / 0${frames.length}`;
+    if (progressBar) progressBar.style.transform = `scaleX(${(index + 1) / frames.length})`;
+    if (announce && statusEl) {
+      statusEl.textContent = frames[index].querySelector("h2")?.textContent || "";
+    }
+  }
+
+  function scrollToFrame(index) {
+    const clamped = Math.max(0, Math.min(frames.length - 1, index));
+    const rect = track.getBoundingClientRect();
+    const trackTop = rect.top + window.scrollY;
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const ratio = frames.length > 1 ? clamped / (frames.length - 1) : 0;
+    // Aim right into the heart of each chapter's scroll band
+    const targetY = trackTop + scrollable * Math.min(0.99, Math.max(0.01, ratio));
+    if (typeof window.kiriwScrollTo === "function") {
+      window.kiriwScrollTo(targetY);
+    } else {
+      window.scrollTo({ top: targetY, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    }
+    setFrame(clamped, true);
+  }
+
+  let queued = false;
+  function syncFromScroll() {
+    queued = false;
+    if (reducedMotion.matches) return;
+    const rect = track.getBoundingClientRect();
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+    const index = Math.min(frames.length - 1, Math.floor(progress * frames.length));
+    setFrame(index, false);
+    if (progressBar) {
+      const continuous = Math.max(1 / frames.length, progress);
+      progressBar.style.transform = `scaleX(${continuous.toFixed(4)})`;
+    }
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(syncFromScroll);
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => scrollToFrame(i));
+  });
+  backBtn?.addEventListener("click", () => scrollToFrame(activeIndex - 1));
+  nextBtn?.addEventListener("click", () => scrollToFrame(activeIndex + 1));
+
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollToFrame(activeIndex + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollToFrame(activeIndex - 1);
+    }
+  });
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+
+  setFrame(0, false);
+  syncFromScroll();
+}
+
+/* ============ INTERACTIVE ARCHITECTURAL MAQUETTE ============ */
+function initMaquette() {
+  const plot = document.querySelector("[data-plot]");
+  if (!plot) return;
+
+  const controls = [...plot.querySelectorAll("[data-layer]")];
   const notes = [...plot.querySelectorAll("[data-note]")];
-  plot.classList.add("is-interactive");
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const active = tab.dataset.layer;
-      plot.dataset.layer = active;
-      tabs.forEach((item) => item.setAttribute("aria-pressed", String(item === tab)));
-      notes.forEach((note) => { note.hidden = note.dataset.note !== active; });
+
+  function activate(layer) {
+    plot.dataset.layer = layer;
+    controls.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.layer === layer));
     });
+    notes.forEach((note) => {
+      note.hidden = note.dataset.note !== layer;
+    });
+  }
+
+  controls.forEach((btn) => {
+    btn.addEventListener("click", () => activate(btn.dataset.layer));
   });
+
+  activate(plot.dataset.layer || "route");
 }
 
-bindWalk(document.querySelector("[data-walk]"));
-bindPlot(document.querySelector("[data-plot]"));
+initCurtain();
+initManifesto();
+initWalk();
+initMaquette();
