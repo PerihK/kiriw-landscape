@@ -3,155 +3,424 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ece9dd">
-  <meta name="description" content="Концепт сайта ландшафтной студии. Три проекта садов, интерактивные разборы и бриф от Кирилла Периха.">
+  <meta name="theme-color" content="#0e1410">
+  <meta name="description" content="Кромка — концепт сайта ландшафтной архитектурной студии. Три частных сада, смена сезонов, прогулка и интерактивный макет от Кирилла Периха.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Кромка — ландшафтная архитектура">
-  <meta property="og:description" content="Концепт сайта ландшафтной студии. Три проекта садов, интерактивные разборы и бриф от Кирилла Периха.">
+  <meta property="og:description" content="Концепт сайта ландшафтной студии. Три частных сада, смена сезонов, прогулка и интерактивный макет от Кирилла Периха.">
   <meta property="og:image" content="https://perihk.github.io/kiriw-landscape/assets/kromka-threshold-share.jpg">
   <meta property="og:url" content="https://perihk.github.io/kiriw-landscape/studio/">
   <link rel="canonical" href="https://perihk.github.io/kiriw-landscape/studio/">
   <link rel="icon" href="../assets/icon-studio.png" type="image/png">
+  <link rel="preload" href="../assets/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/kromka-threshold.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="../shared.css">
-  <link rel="stylesheet" href="./studio.css?v=5">
-  <link rel="stylesheet" href="./home.css?v=5">
-  <script type="module" src="./studio.js?v=5"></script>
-  <script type="module" src="./home.js?v=5"></script>
+  <link rel="stylesheet" href="./studio.css?v=7">
+  <link rel="stylesheet" href="./home.css?v=7">
+  <script type="module" src="./studio.js?v=7"></script>
+  <script type="module" src="./home.js?v=7"></script>
   <title>Кромка — ландшафтная архитектура</title>
 </head>
-<body class="studio-home">
+<body class="studio-home hero-pending">
   <a class="skip" href="#main">К содержанию</a>
-  <main id="main">
-    <section class="cover-plate" aria-labelledby="title">
-      <header class="cover-spine">
-        <a class="cover-mark" href="./" aria-label="Кромка, главная">кромка<span>.</span></a>
-        <span class="cover-spine-label">Сады и ландшафты</span>
-      </header>
-      <picture class="cover-picture">
-        <source media="(max-width: 700px), (max-width: 1024px) and (orientation: portrait)" srcset="../assets/kromka-threshold-mobile.webp">
-        <img src="../assets/kromka-threshold.webp" alt="Проход в сад между стеной из ржавой стали и старой берёзой" width="1600" height="900" fetchpriority="high">
-      </picture>
-      <nav class="cover-index" aria-label="Разделы сайта">
-        <a href="./projects/">Сады</a>
+
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="curtain-word">кромка<span>.</span></div>
+      <div class="curtain-bar"><i></i></div>
+      <p class="curtain-sub">Ландшафтная архитектура</p>
+    </div>
+  </div>
+
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="mark" href="./" aria-label="Кромка, главная">кромка<span>.</span></a>
+      <nav aria-label="Разделы сайта">
+        <a href="./projects/">Проекты</a>
+        <a href="#seasons-home">Сезоны</a>
         <a href="./approach/">Мастерская</a>
         <a href="./brief/">Бриф</a>
       </nav>
-      <div class="cover-caption">
-        <h1 id="title">Вход в сад.</h1>
-        <p>Ландшафтная архитектура<br> частных участков.</p>
-        <a href="#projects">Смотреть проекты <i aria-hidden="true"></i></a>
+      <a class="mast-cta" href="https://t.me/KiriwPerih" target="_blank" rel="noopener" data-magnetic>Обсудить сад</a>
+      <button class="mast-burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="mobile-drawer" aria-hidden="true">
+    <nav aria-label="Мобильная навигация">
+      <a href="./projects/"><small>01</small>Проекты</a>
+      <a href="#seasons-home"><small>02</small>Сезоны</a>
+      <a href="./approach/"><small>03</small>Мастерская</a>
+      <a href="./brief/"><small>04</small>Бриф на сад</a>
+    </nav>
+    <div class="drawer-foot">
+      <span>Концепт Кирилла Периха</span>
+      <a class="button filled" href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="cinema-hero" aria-labelledby="title">
+      <picture class="cinema-media">
+        <source media="(max-width: 720px), (max-width: 1024px) and (orientation: portrait)" srcset="../assets/kromka-threshold-mobile.webp">
+        <img src="../assets/kromka-threshold.webp" alt="Проход в сад между стеной из кортеновой стали и старой берёзой после дождя" width="1600" height="900" fetchpriority="high">
+      </picture>
+
+      <div class="wrap cinema-body">
+        <div class="cinema-title-wrap">
+          <p class="eyebrow">Ландшафтная архитектура · частные сады</p>
+          <h1 class="cinema-title" id="title">
+            <span class="line"><span>Вход в сад,</span></span>
+            <span class="line"><span>где <em>остаётся лес</em><span class="accent-dot">.</span></span></span>
+          </h1>
+        </div>
+        <div class="cinema-side">
+          <p class="cinema-lead">Проектируем тихие сады вокруг взрослых деревьев, рельефа и света. Архитектура из камня, воды и живых злаков, которая держит форму все четыре сезона.</p>
+          <div class="cinema-actions">
+            <a class="button filled" href="#projects" data-magnetic>Смотреть проекты <i class="arrow-line" aria-hidden="true"></i></a>
+            <a class="button glass" href="#seasons-home" data-magnetic>Сравнить сезоны</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cinema-foot">
+        <div class="wrap cinema-foot-inner">
+          <div class="cinema-coords">
+            <span>Три участка · три характера</span>
+            <span>Авторский веб-концепт KIRIW</span>
+          </div>
+          <a class="scroll-cue" href="#manifesto">
+            <span>Листать</span>
+            <i class="scroll-cue-line" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </section>
 
-<section class="selected section-pad" id="projects" aria-labelledby="projects-title">
-  <div class="wrap">
-    <div class="section-head" data-enter><h2 id="projects-title">Три участка.<br> Три характера.</h2><p>Лесной сад строится вокруг деревьев, склон — вокруг рельефа, а маленький двор — вокруг вечернего света.</p></div>
-    <div class="project-grid">
-
-    <article class="project" data-enter>
-      <a class="project-photo" href="./projects/forest/" aria-label="Смотреть проект «Лесной край»">
-        <img src="../assets/studio-cover.webp" alt="Павильон у тёмного пруда между берёзами" width="1440" height="900" loading="lazy" decoding="async">
-      </a>
-      <div class="project-meta"><div><p>Сад в лесу</p><h3><a href="./projects/forest/">Лесной край</a></h3></div><a class="project-open" href="./projects/forest/" aria-label="Открыть проект «Лесной край»"><span></span></a></div>
-    </article>
-
-
-    <article class="project" data-enter>
-      <a class="project-photo" href="./projects/slope/" aria-label="Смотреть проект «Тёплый склон»">
-        <img src="../assets/slope-cover.webp" alt="Ступенчатые террасы из известняка и золотистые травы на склоне" width="1440" height="900" loading="lazy" decoding="async">
-      </a>
-      <div class="project-meta"><div><p>Сад на склоне</p><h3><a href="./projects/slope/">Тёплый склон</a></h3></div><a class="project-open" href="./projects/slope/" aria-label="Открыть проект «Тёплый склон»"><span></span></a></div>
-    </article>
-
-
-    <article class="project" data-enter>
-      <a class="project-photo" href="./projects/court/" aria-label="Смотреть проект «Тихий двор»">
-        <img src="../assets/court-cover.webp" alt="Камерный двор с кирпичной стеной, деревом и подсвеченной водной линией" width="1440" height="900" loading="lazy" decoding="async">
-      </a>
-      <div class="project-meta"><div><p>Городской двор</p><h3><a href="./projects/court/">Тихий двор</a></h3></div><a class="project-open" href="./projects/court/" aria-label="Открыть проект «Тихий двор»"><span></span></a></div>
-    </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="walk" id="cinema" aria-label="Прогулка по лесному саду">
-  <div class="walk-window" data-walk tabindex="0" aria-label="Кадры прогулки, переключение стрелками">
-    <nav class="walk-index" aria-label="Кадры прогулки">
-      <a href="#frame-water" aria-current="true">Вода</a>
-      <a href="#frame-path">Дорожка</a>
-      <a href="#frame-winter">Зима</a>
-    </nav>
-
-    <article class="walk-frame" id="frame-water">
-      <img src="../assets/studio-cover.webp" alt="Вечерний сад, тёмный пруд и деревянный павильон" width="1440" height="900" loading="lazy" decoding="async">
-      <div class="walk-caption"><h2>Вода держит небо.</h2><p>В сумерках пруд отражает берёзы и свет из павильона. С этого места сад кажется глубже.</p></div>
-    </article>
-    <article class="walk-frame" id="frame-path">
-      <img src="../assets/studio-detail.webp" alt="Край дорожки из светлого камня между злаками и папоротниками" width="960" height="1200" loading="lazy" decoding="async">
-      <div class="walk-caption"><h2>Дорожка уходит в лес.</h2><p>У камня оставили низкие папоротники. За поворотом злаки растут выше и скрывают террасу.</p></div>
-    </article>
-    <article class="walk-frame" id="frame-winter">
-      <img src="../assets/garden-winter.webp" alt="Снег на каменных ступенях, берёзы и павильон" width="1440" height="1080" loading="lazy" decoding="async">
-      <div class="walk-caption"><h2>План виднее в снегу.</h2><p>Зимой рисунок сада читается по дорожке, стволам и краю крыши.</p><a href="projects/forest/#seasons">Сравнить с летом</a></div>
-    </article>
-
-    <div class="walk-controls">
-      <button type="button" class="walk-button" data-walk-back aria-label="Предыдущий кадр"><i aria-hidden="true"></i></button>
-      <button type="button" class="walk-button" data-walk-next aria-label="Следующий кадр"><i aria-hidden="true"></i></button>
-      <a class="walk-onward" href="#method">К плану сада <i aria-hidden="true"></i></a>
-    </div>
-    <p class="walk-status" role="status"></p>
-  </div>
-</section>
-
-<section class="drawing-desk section-pad" id="method" aria-labelledby="method-title">
-  <div class="wrap">
-    <div class="drawing-intro" data-enter>
-      <h2 id="method-title">План на столе.</h2>
-      <p>Посмотрите на лесной сад сверху. Переключите слой, чтобы увидеть, почему дорожка поворачивает и где оставили место лесу.</p>
-    </div>
-
-    <div class="drawing-layout" data-plot>
-      <figure class="drawing-board" aria-labelledby="plot-caption">
-        <img src="../assets/kromka-desk.webp" width="1360" height="1020" alt="Вид сверху на архитектурный макет сада с дорожкой, деревьями и прудом" loading="lazy" decoding="async">
-        <span class="drawing-pin" aria-hidden="true"></span>
-        <figcaption id="plot-caption">Макет лесного сада</figcaption>
-      </figure>
-
-      <div class="drawing-notes">
-        <div class="drawing-tabs" role="group" aria-label="Слои плана">
-          <button type="button" data-layer="route" aria-pressed="true">Маршрут</button>
-          <button type="button" data-layer="grove" aria-pressed="false">Деревья</button>
-          <button type="button" data-layer="pond" aria-pressed="false">Вода</button>
+    <!-- ============ ARCHITECTURAL MANIFESTO ============ -->
+    <section class="manifesto section-pad" id="manifesto" aria-labelledby="manifesto-label">
+      <div class="wrap">
+        <div class="manifesto-grid">
+          <p class="eyebrow eyebrow--dark" id="manifesto-label">Принцип студии</p>
+          <p class="manifesto-quote" data-words>Мы не перекраиваем землю под картинку. Мы слушаем ветер, тень, корни взрослых деревьев и строим архитектуру, которая с годами становится только глубже.</p>
         </div>
-        <div class="drawing-text" aria-live="polite">
-          <article data-note="route"><h3>Вид открывается за поворотом.</h3><p>От входа дорожка огибает группу берёз. Павильон виден только на последнем отрезке — у воды.</p></article>
-          <article data-note="grove" hidden><h3>Взрослые деревья задают план.</h3><p>Дорожку отвели от стволов. Под кронами оставили папоротники и злаки, которые продолжают опушку.</p></article>
-          <article data-note="pond" hidden><h3>Пруд ставит точку маршрута.</h3><p>У воды хочется остановиться. Каменную кромку сделали достаточно широкой, чтобы к ней можно было подойти.</p></article>
+        <div class="pillars" data-enter>
+          <div class="pillar">
+            <small>01 · Рельеф</small>
+            <h3>Бережный масштаб</h3>
+            <p>Дорожка обходит стволы, склон превращается в террасы, а дождевая вода работает на композицию участка.</p>
+          </div>
+          <div class="pillar">
+            <small>02 · Материалы</small>
+            <h3>Фактура и патина</h3>
+            <p>Известняк, кортен, обожжённое дерево и тёмная вода — поверхности, которые красиво стареют под дождём и снегом.</p>
+          </div>
+          <div class="pillar">
+            <small>03 · Время</small>
+            <h3>Графика в январе</h3>
+            <p>Сад проектируется не на два летних месяца: зимой рисунок держат кроны, архитектура павильона и силуэты злаков.</p>
+          </div>
         </div>
-        <a href="projects/forest/">Открыть лесной проект</a>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
+    <!-- ============ SELECTED GARDENS ============ -->
+    <section class="selected section-pad" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head" data-enter>
+          <p class="eyebrow eyebrow--dark">Избранные сады</p>
+          <h2 id="projects-title">Три участка.<br>Три характера.</h2>
+          <p>Лесной сад строится вокруг взрослых берёз, склон — вокруг известняковых террас, а камерный городской двор — вокруг вечернего света.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project" data-enter>
+            <a class="project-photo" href="./projects/forest/" aria-label="Смотреть проект «Лесной край»" data-curtain data-parallax-img data-cursor="Открыть">
+              <span class="project-badge"><b>01</b> Сад в лесу</span>
+              <img src="../assets/studio-cover.webp" alt="Павильон у тёмного пруда между берёзами в сумерках" width="1440" height="900" loading="lazy" decoding="async">
+            </a>
+            <div class="project-meta">
+              <div>
+                <p>Сад у кромки леса · 24 сотки</p>
+                <h3><a href="./projects/forest/">Лесной край</a></h3>
+                <div class="project-specs">
+                  <span>Берёзы и папоротники</span>
+                  <span>Кортеновый пруд</span>
+                  <span>Сравнение сезонов</span>
+                </div>
+              </div>
+              <a class="project-open" href="./projects/forest/" aria-label="Открыть проект «Лесной край»"><span></span></a>
+            </div>
+          </article>
+
+          <article class="project" data-enter>
+            <a class="project-photo" href="./projects/slope/" aria-label="Смотреть проект «Тёплый склон»" data-curtain data-parallax-img data-cursor="Открыть">
+              <span class="project-badge"><b>02</b> Рельеф</span>
+              <img src="../assets/slope-cover.webp" alt="Ступенчатые террасы из известняка и золотистые травы на солнечном склоне" width="1440" height="900" loading="lazy" decoding="async">
+            </a>
+            <div class="project-meta">
+              <div>
+                <p>Сад на склоне · перепад 3,4 м</p>
+                <h3><a href="./projects/slope/">Тёплый склон</a></h3>
+                <div class="project-specs">
+                  <span>Известняк</span>
+                  <span>Злаки и котовник</span>
+                  <span>Разрез террас</span>
+                </div>
+              </div>
+              <a class="project-open" href="./projects/slope/" aria-label="Открыть проект «Тёплый склон»"><span></span></a>
+            </div>
+          </article>
+
+          <article class="project" data-enter>
+            <a class="project-photo" href="./projects/court/" aria-label="Смотреть проект «Тихий двор»" data-curtain data-parallax-img data-cursor="Открыть">
+              <span class="project-badge"><b>03</b> Вечерний свет</span>
+              <img src="../assets/court-cover.webp" alt="Камерный двор с кирпичной стеной, рябиной и подсвеченной водной линией" width="1440" height="900" loading="lazy" decoding="async">
+            </a>
+            <div class="project-meta">
+              <div>
+                <p>Городской двор · 1,8 сотки</p>
+                <h3><a href="./projects/court/">Тихий двор</a></h3>
+                <div class="project-specs">
+                  <span>Клинкерный кирпич</span>
+                  <span>Линия воды</span>
+                  <span>Сценарии света</span>
+                </div>
+              </div>
+              <a class="project-open" href="./projects/court/" aria-label="Открыть проект «Тихий двор»"><span></span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE EXHIBIT 1: LIVING 3-SEASON METAMORPHOSIS ============ -->
+    <section class="studio-seasons seasons-home section-pad" id="seasons-home" data-ambient="winter" aria-labelledby="home-seasons-title">
+      <div class="wrap">
+        <div class="section-head" data-enter>
+          <p class="eyebrow">Один ракурс · три сезона</p>
+          <h2 id="home-seasons-title">Сад после <span>лета</span>.</h2>
+          <p>Потяните линию через снимок. Каменные плиты, берёзы и павильон остаются на месте — меняется только свет, плотность трав и температура цвета.</p>
+        </div>
+
+        <div class="season-switch-bar" data-enter>
+          <div class="season-switch" role="group" aria-label="С чем сравнить летний сад">
+            <button type="button" aria-pressed="true" data-season="winter">Лето и зима</button>
+            <button type="button" aria-pressed="false" data-season="autumn">Лето и осень</button>
+          </div>
+          <span class="season-hint">Передвигайте границу мышью, касанием или стрелками</span>
+        </div>
+
+        <figure class="season-view" data-enter>
+          <div class="garden-frame" id="garden-scene" data-season="winter" data-cursor="Тянуть">
+            <img class="garden-img" src="../assets/garden-summer.webp" alt="Летний вид на каменную дорожку, злаки и павильон" width="1440" height="1080" loading="lazy">
+            <img class="garden-img garden-overlay winter" src="../assets/garden-winter.webp" alt="Тот же ракурс зимой в сумерках" width="1440" height="1080" loading="lazy">
+            <img class="garden-img garden-overlay autumn" data-src="../assets/garden-autumn.webp" alt="Тот же ракурс золотой осенью в тумане" width="1440" height="1080">
+            <span class="season-label season-label-left" aria-hidden="true">Лето · июль</span>
+            <span class="season-label season-label-right" aria-hidden="true">Зима</span>
+            <div class="garden-divider" aria-hidden="true"><span></span></div>
+            <input id="garden-range" type="range" min="0" max="100" value="52" aria-label="Положение границы между летом и зимой">
+          </div>
+          <figcaption class="season-note" id="season-note" aria-live="polite">
+            Зимой сад читается графикой: белые стволы берёз, сухие злаки под инеем и тёплый свет павильона.
+          </figcaption>
+        </figure>
+
+        <dl class="season-legend" data-enter>
+          <div>
+            <dt>Неизменный каркас</dt>
+            <dd>Тёмный павильон, пошаговые плиты известняка и группа взрослых берёз задают пропорцию круглый год.</dd>
+          </div>
+          <div>
+            <dt>Сезонная динамика</dt>
+            <dd>Злаки не срезают до весны: осенью они горят медью, а в январе держат снег и иней.</dd>
+          </div>
+          <div>
+            <dt>Полный разбор</dt>
+            <dd><a href="./projects/forest/" style="color:var(--brass-bright); text-decoration:none;">Открыть проект «Лесной край» <i class="arrow-line" aria-hidden="true"></i></a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE EXHIBIT 2: STICKY CINEMATIC FOREST WALK ============ -->
+    <section class="walk" id="cinema" aria-label="Кинематографичная прогулка по лесному саду">
+      <div class="walk-track" data-walk-track>
+        <div class="walk-stage" tabindex="0" aria-label="Кадры прогулки, используйте прокрутку или кнопки">
+          <div class="walk-hud-top">
+            <div class="wrap">
+              <div class="walk-index" role="group" aria-label="Эпизоды прогулки">
+                <button type="button" aria-current="true">01 · Опушка</button>
+                <button type="button">02 · Вода</button>
+                <button type="button">03 · Тропа</button>
+                <button type="button">04 · Зима</button>
+              </div>
+              <span class="walk-counter" aria-hidden="true">01 / 04</span>
+            </div>
+          </div>
+
+          <article class="walk-frame is-active" id="frame-canopy">
+            <img src="../assets/kromka-canopy.webp" alt="Каменные ступени спускаются через сосны и берёзы в утреннем тумане к пруду" width="1600" height="900" loading="lazy" decoding="async">
+            <div class="walk-caption">
+              <small>Эпизод 01 · Опушка</small>
+              <h2>Ступени растворяются в тумане.</h2>
+              <p>Маршрут начинается от дома и мягко спускается между соснами. По мере спуска городской шум остаётся за спиной.</p>
+            </div>
+          </article>
+
+          <article class="walk-frame" id="frame-water">
+            <img src="../assets/studio-cover.webp" alt="Вечерний сад, тёмный пруд в кортене и деревянный павильон" width="1440" height="900" loading="lazy" decoding="async">
+            <div class="walk-caption">
+              <small>Эпизод 02 · Вода</small>
+              <h2>Вода держит вечернее небо.</h2>
+              <p>В сумерках спокойное зеркало пруда отражает кроны берёз и тёплый огонь в павильоне. С этой точки сад кажется вдвое глубже.</p>
+            </div>
+          </article>
+
+          <article class="walk-frame" id="frame-path">
+            <img src="../assets/studio-detail.webp" alt="Край дорожки из светлого камня после дождя между злаками и папоротниками" width="960" height="1200" loading="lazy" decoding="async">
+            <div class="walk-caption">
+              <small>Эпизод 03 · Тропа</small>
+              <h2>Камень и живой край.</h2>
+              <p>У самого шага оставили низкий мох и папоротники. За поворотом злаки поднимаются выше и прячут павильон до последнего момента.</p>
+            </div>
+          </article>
+
+          <article class="walk-frame" id="frame-winter">
+            <img src="../assets/garden-winter.webp" alt="Снег на каменных ступенях, берёзы и тёплый свет павильона" width="1440" height="1080" loading="lazy" decoding="async">
+            <div class="walk-caption">
+              <small>Эпизод 04 · Зима</small>
+              <h2>План виднее в снегу.</h2>
+              <p>Когда уходит листва, остаётся чистая геометрия: ритм пошаговых плит, графика стволов и спокойный тёплый свет под кровлей.</p>
+              <a href="./projects/forest/#seasons">Открыть разбор проекта <i class="arrow-line" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <div class="walk-hud-bottom">
+            <div class="wrap">
+              <div class="walk-progress" aria-hidden="true"><i></i></div>
+              <div class="walk-controls">
+                <button type="button" class="walk-button" data-walk-back aria-label="Предыдущий эпизод"><i aria-hidden="true"></i></button>
+                <button type="button" class="walk-button" data-walk-next aria-label="Следующий эпизод"><i aria-hidden="true"></i></button>
+                <a class="walk-skip" href="#method">К макету</a>
+              </div>
+            </div>
+          </div>
+          <p class="walk-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE EXHIBIT 3: INTERACTIVE ARCHITECTURAL MAQUETTE ============ -->
+    <section class="drawing-desk section-pad" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-head" data-enter>
+          <p class="eyebrow eyebrow--dark">Архитектура в масштабе</p>
+          <h2 id="method-title">План на столе.</h2>
+          <p>Взгляните на лесной сад сверху. Переключите слой или нажмите точку на макете, чтобы увидеть логику маршрута, рощи и воды.</p>
+        </div>
+
+        <div class="drawing-layout" data-plot data-layer="route" data-enter>
+          <figure class="drawing-board" aria-labelledby="plot-caption" data-cursor="Изучить">
+            <img src="../assets/kromka-desk.webp" width="1360" height="1020" alt="Вид сверху на архитектурный макет лесного сада с дорожкой, берёзами и прудом" loading="lazy" decoding="async">
+
+            <svg class="drawing-svg" viewBox="0 0 1360 1020" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <!-- Layer 1: Architectural Walkway Route -->
+              <g class="blueprint-layer" data-svg="route">
+                <path class="route-path-main" d="M 600 965 C 585 835, 428 730, 428 608 C 428 518, 592 505, 588 446 C 582 375, 422 375, 426 286 C 430 218, 548 206, 650 198" />
+                <path class="route-path-dash" d="M 600 965 C 585 835, 428 730, 428 608 C 428 518, 592 505, 588 446 C 582 375, 422 375, 426 286 C 430 218, 548 206, 650 198" />
+                <circle cx="600" cy="942" r="7" fill="#d5bc8c" stroke="#0e1410" stroke-width="2" />
+                <circle cx="650" cy="198" r="8" fill="#f7f3ea" stroke="#9b452d" stroke-width="2.5" />
+              </g>
+
+              <!-- Layer 2: Preserved Birch Grove -->
+              <g class="blueprint-layer" data-svg="grove">
+                <circle class="grove-ring" cx="448" cy="378" r="142" />
+                <circle class="grove-ring" cx="448" cy="378" r="94" />
+                <circle class="grove-ring" cx="372" cy="316" r="56" />
+                <circle class="grove-ring" cx="508" cy="336" r="46" />
+              </g>
+
+              <!-- Layer 3: Pond Mirror & Pavilion Sightline -->
+              <g class="blueprint-layer" data-svg="pond">
+                <path class="pond-contour" d="M 588 345 C 655 310, 795 316, 940 288 C 1065 264, 1145 256, 1192 260 L 1192 365 C 1105 398, 990 420, 862 400 C 755 384, 650 404, 588 345 Z" />
+                <line class="pond-sightline" x1="710" y1="185" x2="875" y2="338" />
+                <circle cx="710" cy="185" r="6" fill="#d5bc8c" />
+                <circle cx="875" cy="338" r="6" fill="#f7f3ea" />
+              </g>
+            </svg>
+
+            <button type="button" class="maquette-pin" data-layer="route" aria-pressed="true" aria-label="Слой 1: Маршрут" style="--px: 34%; --py: 59%;">01</button>
+            <button type="button" class="maquette-pin" data-layer="grove" aria-pressed="false" aria-label="Слой 2: Деревья" style="--px: 33%; --py: 36%;">02</button>
+            <button type="button" class="maquette-pin" data-layer="pond" aria-pressed="false" aria-label="Слой 3: Вода" style="--px: 65%; --py: 34%;">03</button>
+
+            <figcaption id="plot-caption">Макет 1:100 · Лесной край</figcaption>
+          </figure>
+
+          <div class="drawing-notes">
+            <div>
+              <div class="drawing-tabs" role="group" aria-label="Слои плана">
+                <button type="button" data-layer="route" aria-pressed="true">01 · Маршрут</button>
+                <button type="button" data-layer="grove" aria-pressed="false">02 · Деревья</button>
+                <button type="button" data-layer="pond" aria-pressed="false">03 · Вода</button>
+              </div>
+              <div class="drawing-text" aria-live="polite" style="margin-top: 1.8rem;">
+                <article data-note="route">
+                  <small>Слой 01 · Движение</small>
+                  <h3>Вид открывается за поворотом.</h3>
+                  <p>От входа дорожка плавно огибает группу старых берёз и скрывает цель прогулки. Тёмный павильон и зеркало воды раскрываются только на последнем отрезке пути.</p>
+                </article>
+                <article data-note="grove" hidden>
+                  <small>Слой 02 · Сохранённая роща</small>
+                  <h3>Взрослые деревья задают геометрию.</h3>
+                  <p>Траекторию мощения отвели от корневых зон. Под кронами оставили теневые папоротники и злаки, чтобы граница между садом и настоящим лесом исчезла.</p>
+                </article>
+                <article data-note="pond" hidden>
+                  <small>Слой 03 · Композиционный центр</small>
+                  <h3>Пруд ставит тихую точку.</h3>
+                  <p>Водная гладь вытянута вдоль видовой оси из павильона. Широкая каменная кромка позволяет подойти к самой воде и поймать отражение сосен.</p>
+                </article>
+              </div>
+            </div>
+
+            <a class="drawing-link" href="./approach/">
+              <span>Как мы проектируем сады</span>
+              <i class="arrow-line" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ============ ATMOSPHERIC COLOPHON ============ -->
   <footer class="home-colophon">
     <div class="wrap colophon-stack">
-      <figure class="colophon-picture">
-        <img src="../assets/kromka-birch.webp" width="1260" height="840" alt="Старая берёза с поросшими мхом корнями у пруда" loading="lazy" decoding="async">
+      <figure class="colophon-picture" data-curtain data-parallax-img>
+        <img src="../assets/kromka-birch.webp" width="1260" height="840" alt="Старая берёза с поросшими мхом корнями у кромки пруда в утреннем тумане" loading="lazy" decoding="async">
       </figure>
       <div class="colophon-note" data-enter>
+        <p class="eyebrow eyebrow--dark">Начало проекта</p>
         <h2>Что хочется сохранить?</h2>
-        <p>Старое дерево, вид из окна или место, где уже любите сидеть. С этого можно начать бриф.</p>
-        <a href="./brief/">Собрать бриф <i aria-hidden="true"></i></a>
+        <p>Старое дерево, линию склона, вид из окна или место, где вы уже любите пить кофе утром. С этого начинается каждый наш бриф.</p>
+        <div class="colophon-actions">
+          <a class="button filled" href="./brief/" data-magnetic>Собрать бриф <i class="arrow-line" aria-hidden="true"></i></a>
+          <a class="button outline" href="./projects/">Все сады</a>
+        </div>
       </div>
     </div>
+
     <div class="wrap colophon-lines">
-      <p><strong>кромка.</strong> Авторский веб-концепт Кирилла Периха.</p>
-      <a href="https://t.me/KiriwPerih">Кирилл в Telegram</a>
-      <a href="#main">Наверх <i aria-hidden="true"></i></a>
+      <p><strong>кромка<span>.</span></strong> Авторский веб-концепт Кирилла Периха · KIRIW</p>
+      <div class="colophon-nav">
+        <a href="https://t.me/KiriwPerih" target="_blank" rel="noopener">Telegram @KiriwPerih</a>
+        <a href="../">Панель выставки</a>
+        <a href="#main">Наверх ↑</a>
+      </div>
     </div>
   </footer>
 </body>
